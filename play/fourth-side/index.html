@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fourth Side</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/brand/favicon-32.png">
+<style>
+@font-face{font-family:Kalam;src:url(kalam.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url(atkinson-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url(atkinson-700.woff2);font-weight:700;font-display:swap}
+/* Paper by day, desk lamp by night. Blue = you, red-orange = AI. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2ebdd,#1e1b17);--card:light-dark(#fbf7ef,#28241f);--ink:light-dark(#2a2621,#ede5d6);--soft:light-dark(#6b6257,#a89e8f);
+--dot:light-dark(#2b2826,#e2dacb);--rule:light-dark(#2a26211a,#ede5d61c);
+--you:light-dark(#2f63a0,#82acdf);--ai:light-dark(#c9481d,#f08a5d);--youw:light-dark(#2f63a033,#82acdf38);--aiw:light-dark(#c9481d2e,#f08a5d36);
+--hand:'Kalam',ui-rounded,'Comic Sans MS',cursive;--ui:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.screen{min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.screen[hidden]{display:none!important}
+h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
+.btn{min-height:48px;padding:10px 26px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:17px;letter-spacing:.02em}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translateY(1px)}
+.icon{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============================ TITLE ============================ -->
+<style>
+#title{display:grid;place-items:center;text-align:center}
+#title .wrap{width:min(100%,460px);display:grid;gap:18px;justify-items:center}
+#title svg.art{width:min(78vw,46dvh,360px);height:auto;overflow:visible}
+#title h1{font-size:clamp(44px,13vw,64px)}
+#title p{margin:-8px 0 6px;color:var(--soft);font-size:17px}
+#title .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#title .row .btn{min-width:140px}
+</style>
+<section id="title" class="screen">
+  <div class="wrap">
+    <svg class="art" id="titleArt" viewBox="-0.6 -0.6 4.2 4.2" aria-hidden="true"></svg>
+    <h1>Fourth Side</h1>
+    <p>Complete the boxes. Control the board.</p>
+    <div class="row">
+      <button class="btn main" id="playBtn">Play</button>
+      <button class="btn" id="levelsBtn">Levels</button>
+    </div>
+    <a class="link" href="../../index.html">On The Averages</a>
+  </div>
+</section>
+
+<!-- ========================= LEVEL SELECT ========================= -->
+<style>
+#levels .top{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto 14px}
+#levels h2{font-size:34px}
+#levelGrid{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+@media(min-width:620px){#levelGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lv{width:100%;text-align:left;border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:12px;display:grid;gap:6px;min-height:100%}
+.lv svg{width:100%;max-width:120px;aspect-ratio:1;justify-self:center;margin:4px 0}
+.lv .n{font-size:14px;color:var(--soft)}
+.lv .nm{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.1}
+.lv .meta{font-size:14px;color:var(--soft)}
+.lv .res{font-size:15px;font-weight:700}
+.lv .res .w{color:var(--you)}
+.lv[disabled]{border-style:dashed;border-color:var(--soft);background:transparent;cursor:not-allowed;opacity:.62}
+.lv[disabled] .nm{color:var(--soft)}
+.lock{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.lock svg{width:16px;height:16px;margin:0;stroke:currentColor;fill:none;stroke-width:2.2}
+#resetArea{max-width:760px;margin:22px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--soft);font-size:15px}
+.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--soft);min-height:44px;padding:0 8px}
+.btn.small{min-height:44px;padding:6px 16px;font-size:15px}
+.btn.danger{border-color:var(--ai);color:var(--ai)}
+</style>
+<section id="levels" class="screen" hidden>
+  <div class="top">
+    <button class="icon" id="levelsBack" aria-label="Back to title"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Levels</h2>
+  </div>
+  <ul id="levelGrid"></ul>
+  <div id="resetArea">
+    <button class="link" id="resetBtn">Reset progress</button>
+  </div>
+</section>
+
+<!-- ============================= GAME ============================= -->
+<style>
+#game{height:100dvh;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;overflow:hidden;
+user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#game .bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px;max-width:720px;width:100%;margin:0 auto}
+#game .ttl{text-align:center;line-height:1.15}
+#game .ttl b{font-family:var(--hand);font-size:22px;display:block}
+#game .ttl span{font-size:13px;color:var(--soft)}
+#restartBtn{min-width:44px;width:auto;padding:0 8px;font-weight:700;font-size:14px;gap:6px;display:inline-flex;align-items:center}
+#restartBtn.ask{background:var(--ink);color:var(--bg)}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;max-width:420px;width:100%;margin:0 auto}
+.pl{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;border:2px solid transparent;transition:border-color .2s,background .2s}
+.pl.ai{flex-direction:row-reverse;text-align:right}
+.pl>*{flex:none}.pl .who{font-size:14px;font-weight:700}
+.pl .sc{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;min-width:1.3em;text-align:center}
+.pl svg{width:22px;height:22px;flex:none}
+.pl.you{color:var(--you)}.pl.ai{color:var(--ai)}
+.pl.on.you{border-color:var(--you);background:var(--youw)}
+.pl.on.ai{border-color:var(--ai);background:var(--aiw)}
+.pl .sc.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+#status{font-size:14px;font-weight:700;text-align:center;min-width:5.6em;white-space:nowrap}
+#status.again{font-family:var(--hand);font-size:22px;animation:again .5s ease}
+#status.you{color:var(--you)}#status.ai{color:var(--ai)}
+@keyframes again{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}}
+.think::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:dots 1s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#boardWrap{min-height:0;position:relative}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;overflow:visible;outline:none}
+@media(orientation:landscape) and (max-height:540px){#game{grid-template-columns:minmax(0,230px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}#game .bar,#game .hud,#hint{grid-column:1}#game .hud{grid-template-columns:minmax(0,1fr);align-content:start}#boardWrap{grid-column:2;grid-row:1/4}#game .ttl span{display:none}}
+#hint{min-height:28px;text-align:center;font-family:var(--hand);font-size:20px;color:var(--soft);transition:opacity .3s}
+#hint.show{color:var(--ink)}
+/* board marks */
+.dot{fill:var(--dot)}.shine{fill:#fff;opacity:light-dark(.3,.55)}
+.e,.e:focus-visible{cursor:pointer;outline:none}
+.e .hit{fill:transparent}
+.e .pv{stroke:var(--you);stroke-width:.09;stroke-linecap:round;opacity:0;transition:opacity .12s}
+.e{pointer-events:none} /* lines are drawn by gesture; diamonds stay only for keyboard focus */
+#board{cursor:default}#board.near{cursor:grab}#board.drawing{cursor:grabbing}
+.fx-ring{fill:none;stroke-width:.045;opacity:.75}.fx-ring.hov{opacity:.35}
+.fx-ring.p1{stroke:var(--you)}
+.fx-tether{stroke:var(--soft);stroke-width:.025;stroke-dasharray:.06 .06;stroke-linecap:round;opacity:.6}
+.fx-pv{fill:none;stroke:var(--you);stroke-width:.105;stroke-linecap:round;opacity:.55}
+.fx-to{fill:var(--you);opacity:.25}
+.fx-no{stroke:var(--soft);stroke-width:.06;stroke-linecap:round;stroke-dasharray:.07 .09;opacity:.8}
+.e:focus-visible .pv{opacity:.55}
+.e:focus-visible .hit{fill:var(--youw);opacity:.5}
+.e.taken{pointer-events:none}
+#board.wait .e{cursor:default}
+#board.wait .e .pv{opacity:0!important}
+.stk{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stk.p1{stroke:var(--you)}.stk.p2{stroke:var(--ai)}
+.stk .m{stroke-width:.105}.stk .g{stroke-width:.04;opacity:.3;stroke:#fff}
+.stk.new .m,.stk.new .g{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bx{transform-box:fill-box;transform-origin:center}
+.bx.new{animation:pop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.bx.p1 .wash{fill:var(--youw)}.bx.p2 .wash{fill:var(--aiw)}
+.bx.p1 .hatch{stroke:var(--you)}.bx.p2 .hatch{stroke:var(--ai)}
+.bx .hatch{stroke-width:.018;opacity:.35}
+.bx .mk{fill:none;stroke-width:.075;stroke-linecap:round}
+.bx.p1 .mk{stroke:var(--you)}.bx.p2 .mk{stroke:var(--ai)}
+/* results sheet */
+#sheet{position:fixed;inset:0;display:grid;align-items:end;justify-items:center;background:light-dark(#2a262140,#00000066);padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));z-index:5}
+#sheet[hidden]{display:none}
+#sheet .card{width:min(100%,440px);background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px;display:grid;gap:10px;text-align:center;animation:rise .3s ease-out}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+#sheet h2{font-size:40px}
+#sheet .fs{font-family:var(--hand);font-size:34px;font-weight:700}
+#sheet .fs .y{color:var(--you)}#sheet .fs .a{color:var(--ai)}
+#sheet .note{font-size:15px;color:var(--soft);margin:0}
+#sheet .note.unl{color:var(--ink);font-weight:700}
+#sheet .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+#sheet .acts .btn{flex:1 1 30%;padding:10px 12px}
+#toss{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;z-index:3;pointer-events:none}
+#toss[hidden]{display:none}
+#toss .stage{perspective:600px;width:96px;height:96px;position:relative}
+#toss .coin{position:absolute;inset:0;transform-style:preserve-3d}
+#toss .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+background:var(--card);border:4px solid var(--ink);box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 7px var(--rule)}
+#toss .face svg{width:46px;height:46px}
+#toss .face.ai{transform:rotateX(180deg)}
+#toss .shadow{position:absolute;left:14%;right:14%;bottom:-16px;height:10px;border-radius:50%;background:var(--ink);opacity:.15;filter:blur(3px)}
+#toss .tlabel{font-family:var(--hand);font-weight:700;font-size:32px;min-height:1.3em;background:var(--bg);padding:0 16px;border-radius:14px;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(6px)}
+#toss .tlabel.show{opacity:1;transform:none}
+#toss .tlabel.you{color:var(--you)}#toss .tlabel.ai{color:var(--ai)}
+#boardWrap.tossing #board{opacity:.35;transition:opacity .25s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<section id="game" class="screen" hidden>
+  <div class="bar">
+    <button class="icon" id="gameBack" aria-label="Back to levels"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b id="lvName">First Box</b><span id="lvMeta">Level 1 · 3×3 dots</span></div>
+    <button class="icon" id="restartBtn" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span id="restartTxt"></span></button>
+  </div>
+  <div class="hud">
+    <div class="pl you" id="plYou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/></svg><span class="who">You</span><span class="sc" id="scYou">0</span></div>
+    <div id="status" role="status" aria-live="polite">Your turn</div>
+    <div class="pl ai" id="plAi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="who">AI</span><span class="sc" id="scAi">0</span></div>
+  </div>
+  <div id="boardWrap"><svg id="board" role="application" aria-label="Game board"></svg>
+    <div id="toss" hidden aria-hidden="true">
+      <div class="stage"><div class="shadow"></div><div class="coin" id="coin">
+        <div class="face you"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="var(--you)" stroke-width="3.2"/></svg></div>
+        <div class="face ai"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="var(--ai)" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+      </div></div>
+      <div class="tlabel" id="tossLabel"></div>
+    </div></div>
+  <div id="hint" aria-live="polite"></div>
+  <div id="sheet" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+      <h2 id="resTitle">You win</h2>
+      <div class="fs" id="resScore"></div>
+      <div id="resNote"></div>
+      <div class="acts">
+        <button class="btn main" id="nextBtn">Next level</button>
+        <button class="btn" id="replayBtn">Replay</button>
+        <button class="btn" id="resLevelsBtn">Levels</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>/* ==========================================================================
+   ENGINE — pure rules for Dots and Boxes. No DOM. Testable in Node.
+   Edges are integers. Horizontal edges come first (row-major), then vertical.
+     H(r,c): dot (r,c) -> dot (r,c+1),  r in [0,rows),   c in [0,cols-1)
+     V(r,c): dot (r,c) -> dot (r+1,c),  r in [0,rows-1), c in [0,cols)
+   Box (br,bc) index = br*(cols-1)+bc; its sides: H(br,bc) H(br+1,bc) V(br,bc) V(br,bc+1)
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const NONE = 0, HUMAN = 1, AI = 2;
+  const topoCache = new Map();
+
+  function topology(rows, cols) {
+    const key = rows + 'x' + cols;
+    if (topoCache.has(key)) return topoCache.get(key);
+    if (rows < 2 || cols < 2) throw new Error('Board needs at least 2x2 dots');
+    const H = rows * (cols - 1), V = (rows - 1) * cols, E = H + V;
+    const bw = cols - 1, bh = rows - 1, B = bw * bh;
+    const edgeBoxes = [], boxEdges = [];
+    const hIdx = (r, c) => r * (cols - 1) + c;
+    const vIdx = (r, c) => H + r * cols + c;
+    for (let i = 0; i < E; i++) {
+      const { o, r, c } = coords(i);
+      const bs = [];
+      if (o === 'h') { if (r > 0) bs.push((r - 1) * bw + c); if (r < bh) bs.push(r * bw + c); }
+      else { if (c > 0) bs.push(r * bw + c - 1); if (c < bw) bs.push(r * bw + c); }
+      edgeBoxes.push(bs);
+    }
+    for (let br = 0; br < bh; br++) for (let bc = 0; bc < bw; bc++)
+      boxEdges.push([hIdx(br, bc), hIdx(br + 1, bc), vIdx(br, bc), vIdx(br, bc + 1)]);
+    function coords(i) {
+      if (i < H) return { o: 'h', r: Math.floor(i / (cols - 1)), c: i % (cols - 1) };
+      const j = i - H; return { o: 'v', r: Math.floor(j / cols), c: j % cols };
+    }
+    const t = { rows, cols, H, V, E, B, bw, bh, edgeBoxes, boxEdges, coords, hIdx, vIdx };
+    topoCache.set(key, t);
+    return t;
+  }
+
+  function createGame(rows, cols, first) {
+    const t = topology(rows, cols);
+    return {
+      rows, cols, t,
+      edges: new Uint8Array(t.E),   // owner of each edge (0 = unclaimed)
+      boxes: new Uint8Array(t.B),   // owner of each box
+      sides: new Uint8Array(t.B),   // drawn sides per box
+      turn: first || HUMAN,
+      score: [0, 0, 0],             // index by player
+      claimed: 0,                   // edges drawn
+      log: []                       // [{edge, player, completed}]
+    };
+  }
+
+  function clone(s) {
+    return {
+      rows: s.rows, cols: s.cols, t: s.t,
+      edges: s.edges.slice(), boxes: s.boxes.slice(), sides: s.sides.slice(),
+      turn: s.turn, score: s.score.slice(), claimed: s.claimed, log: s.log.slice()
+    };
+  }
+
+  const edgeIndex = (s, o, r, c) => {
+    const t = s.t;
+    if (o === 'h' && r >= 0 && r < t.rows && c >= 0 && c < t.cols - 1) return t.hIdx(r, c);
+    if (o === 'v' && r >= 0 && r < t.rows - 1 && c >= 0 && c < t.cols) return t.vIdx(r, c);
+    return -1;
+  };
+  const edgeCoords = (s, i) => s.t.coords(i);
+  const validEdge = (s, i) => Number.isInteger(i) && i >= 0 && i < s.t.E;
+  const isTaken = (s, i) => s.edges[i] !== NONE;
+  const edgeOwner = (s, i) => s.edges[i];
+  const adjacentBoxes = (s, i) => s.t.edgeBoxes[i];
+  const isOver = (s) => s.claimed === s.t.E;
+
+  /** How many boxes this edge would complete (0,1,2), or -1 if illegal. */
+  function wouldComplete(s, i) {
+    if (!validEdge(s, i) || isTaken(s, i)) return -1;
+    let n = 0;
+    for (const b of s.t.edgeBoxes[i]) if (s.sides[b] === 3) n++;
+    return n;
+  }
+
+  function legalMoves(s) {
+    const out = [];
+    for (let i = 0; i < s.t.E; i++) if (!s.edges[i]) out.push(i);
+    return out;
+  }
+
+  /** Apply a move for the active player. Mutates s. */
+  function applyMove(s, i) {
+    if (isOver(s)) return { ok: false, reason: 'over' };
+    if (!validEdge(s, i)) return { ok: false, reason: 'invalid' };
+    if (isTaken(s, i)) return { ok: false, reason: 'occupied' };
+    const p = s.turn;
+    s.edges[i] = p; s.claimed++;
+    const completed = [];
+    for (const b of s.t.edgeBoxes[i]) {
+      if (++s.sides[b] === 4) { s.boxes[b] = p; s.score[p]++; completed.push(b); }
+    }
+    const gameOver = isOver(s);
+    const extraTurn = completed.length > 0 && !gameOver;
+    if (!completed.length) s.turn = p === HUMAN ? AI : HUMAN;
+    s.log.push({ edge: i, player: p, completed });
+    return { ok: true, edge: i, player: p, completed, extraTurn, gameOver, nextTurn: gameOver ? NONE : s.turn };
+  }
+
+  function winner(s) {
+    if (!isOver(s)) return null;
+    return s.score[HUMAN] > s.score[AI] ? HUMAN : s.score[AI] > s.score[HUMAN] ? AI : NONE;
+  }
+
+  const api = { NONE, HUMAN, AI, topology, createGame, clone, edgeIndex, edgeCoords, isTaken, edgeOwner,
+    adjacentBoxes, wouldComplete, legalMoves, applyMove, isOver, winner };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Engine = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* ==========================================================================
+   AI — three explicit policies. Reads only the open game state; never
+   mutates it (works on clones). Difficulty comes from strategy alone.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const E = (typeof module !== 'undefined' && module.exports) ? require('./engine.js') : root.Engine;
+
+  // ---- helpers -------------------------------------------------------------
+  const pick = (arr, rnd) => arr[Math.floor(rnd() * arr.length)];
+
+  /** Edges that complete at least one box right now. */
+  function captureMoves(s) {
+    const out = [];
+    for (let i = 0; i < s.t.E; i++) {
+      if (s.edges[i]) continue;
+      for (const b of s.t.edgeBoxes[i]) if (s.sides[b] === 3) { out.push(i); break; }
+    }
+    return out;
+  }
+  /** Edges that do not create a 3-sided box (and capture nothing). */
+  function safeMoves(s) {
+    const out = [];
+    for (let i = 0; i < s.t.E; i++) {
+      if (s.edges[i]) continue;
+      let ok = true;
+      for (const b of s.t.edgeBoxes[i]) if (s.sides[b] >= 2) { ok = false; break; }
+      if (ok) out.push(i);
+    }
+    return out;
+  }
+  /** Simulate the opponent greedily capturing after we play i. Returns boxes given away. */
+  function giveawayCost(s, i) {
+    const c = E.clone(s); c.log = [];
+    E.applyMove(c, i);
+    const opp = c.turn; let n = 0;
+    while (!E.isOver(c) && c.turn === opp) {
+      const caps = captureMoves(c);
+      if (!caps.length) break;
+      n += E.applyMove(c, caps[0]).completed.length;
+    }
+    return n;
+  }
+
+  // ---- chain / loop analysis (loony endgame) ------------------------------
+  /**
+   * When every unclaimed box has exactly 2 sides drawn, the open boxes split
+   * into chains (ending at the border) and loops. Returns
+   * {simple:true, comps:[{type:'chain'|'loop', boxes:[...], len}]} or {simple:false}.
+   */
+  function components(s) {
+    const t = s.t, seen = new Uint8Array(t.B), comps = [];
+    for (let b = 0; b < t.B; b++) if (!s.boxes[b] && s.sides[b] !== 2) return { simple: false };
+    const nbrs = (b) => { // neighbours across missing edges; -1 = border
+      const out = [];
+      for (const e of t.boxEdges[b]) if (!s.edges[e]) {
+        const other = t.edgeBoxes[e].find((x) => x !== b);
+        out.push({ e, to: other === undefined ? -1 : other });
+      }
+      return out;
+    };
+    for (let b = 0; b < t.B; b++) {
+      if (s.boxes[b] || seen[b]) continue;
+      // flood the component
+      const stack = [b], boxes = []; let ground = 0; seen[b] = 1;
+      while (stack.length) {
+        const x = stack.pop(); boxes.push(x);
+        for (const n of nbrs(x)) {
+          if (n.to < 0) ground++;
+          else if (!seen[n.to]) { seen[n.to] = 1; stack.push(n.to); }
+        }
+      }
+      comps.push({ type: ground ? 'chain' : 'loop', boxes, len: boxes.length });
+    }
+    return { simple: true, comps };
+  }
+
+  /** Net score for the player who must open a component next, with best play. */
+  const vMemo = new Map();
+  function loonyValue(lens) { // lens: array of signed ints; loops negative
+    const key = lens.slice().sort((a, b) => a - b).join(',');
+    if (vMemo.has(key)) return vMemo.get(key);
+    let best = -Infinity, arg = -1;
+    if (!lens.length) best = 0;
+    const tried = new Set();
+    for (let k = 0; k < lens.length; k++) {
+      if (tried.has(lens[k])) continue; tried.add(lens[k]);
+      const rest = lens.slice(0, k).concat(lens.slice(k + 1));
+      const W = loonyValue(rest).v;
+      const n = Math.abs(lens[k]), loop = lens[k] < 0;
+      let opp;
+      if (loop) opp = Math.max(n + W, n - 8 - W);
+      else if (n <= 2) opp = n + W;               // 1-chain, or 2-chain hard-hearted handout
+      else opp = Math.max(n + W, n - 4 - W);
+      if (-opp > best) { best = -opp; arg = k; }
+    }
+    const r = { v: best, k: arg };
+    if (vMemo.size > 200000) vMemo.clear();
+    vMemo.set(key, r);
+    return r;
+  }
+  const compLens = (comps) => comps.map((c) => (c.type === 'loop' ? -c.len : c.len));
+
+  // ---- general loony-endgame evaluator ----------------------------------
+  // Works on any structure (chains, loops, junctions) by simulation:
+  // mover opens something; opponent either takes everything or, when the
+  // capture ends in a "last two" chain tail, takes all but two and declines.
+  let work = 0, deadline = 0;
+  const vg = new Map();
+  const keyOf = (s) => { let k = ''; for (let i = 0; i < s.edges.length; i++) k += s.edges[i] ? '1' : '0'; return k; };
+  const fork = (s) => { const c = E.clone(s); c.log = []; return c; };
+  function setEdge(c, e) { // draw an edge, crediting boxes to nobody in particular
+    c.edges[e] = 1; c.claimed++;
+    let n = 0; for (const b of c.t.edgeBoxes[e]) if (++c.sides[b] === 4) { c.boxes[b] = 1; n++; }
+    return n;
+  }
+  function firstCapture(c) {
+    for (let b = 0; b < c.t.B; b++) if (!c.boxes[b] && c.sides[b] === 3)
+      for (const e of c.t.boxEdges[b]) if (!c.edges[e]) return e;
+    return -1;
+  }
+  /** The "decline the last two" move available right now, or null. */
+  function ddPattern(c) {
+    const t = c.t; let A = -1;
+    for (let b = 0; b < t.B; b++) if (!c.boxes[b] && c.sides[b] === 3) { if (A >= 0) return null; A = b; }
+    if (A < 0) return null;
+    const eA = t.boxEdges[A].find((e) => !c.edges[e]);
+    const B = t.edgeBoxes[eA].find((x) => x !== A);
+    if (B === undefined || c.sides[B] !== 2) return null;
+    const eFar = t.boxEdges[B].find((e) => !c.edges[e] && e !== eA);
+    const C = t.edgeBoxes[eFar].find((x) => x !== B);
+    if (C !== undefined && c.sides[C] >= 2) return null;
+    return { eA, eFar };
+  }
+  /** Opponent's options after a sacrifice: take-all and (maybe) double-deal. */
+  function respond(s0) {
+    const c = fork(s0); let got = 0, dd = null, e;
+    while ((e = firstCapture(c)) >= 0) {
+      const pat = ddPattern(c);
+      if (pat) { const d = fork(c); setEdge(d, pat.eFar); setEdge(d, pat.eA); dd = { got, state: d }; }
+      got += setEdge(c, e);
+    }
+    return { all: { got, state: c }, dd };
+  }
+  /** Net boxes (from here on) for the player who must open, nothing safe left. */
+  function V(s) {
+    const k = keyOf(s);
+    if (vg.has(k)) return vg.get(k);
+    if ((++work & 15) === 0 && Date.now() > deadline) throw 'budget';
+    let best = -Infinity; const seen = new Set();
+    for (let i = 0; i < s.t.E; i++) {
+      if (s.edges[i]) continue;
+      const a = fork(s); setEdge(a, i);
+      const r = respond(a);
+      const sig = keyOf(r.all.state) + (r.dd ? '|' + keyOf(r.dd.state) + r.dd.got : '');
+      if (seen.has(sig)) continue; seen.add(sig);
+      const rest = r.all.state.claimed === s.t.E ? 0 : V(r.all.state);
+      let opp = r.all.got + rest;
+      if (r.dd) {
+        const restD = r.dd.state.claimed === s.t.E ? 0 : V(r.dd.state);
+        opp = Math.max(opp, r.dd.got - 2 - restD);
+      }
+      if (-opp > best) best = -opp;
+    }
+    if (best === -Infinity) best = 0;
+    vg.set(k, best);
+    return best;
+  }
+  /** Best opening move when nothing safe remains. */
+  function bestOpening(s) {
+    let best = -Infinity, moves = [];
+    for (let i = 0; i < s.t.E; i++) {
+      if (s.edges[i]) continue;
+      const a = fork(s); setEdge(a, i);
+      const r = respond(a);
+      let opp = r.all.got + (r.all.state.claimed === s.t.E ? 0 : V(r.all.state));
+      if (r.dd) opp = Math.max(opp, r.dd.got - 2 - (r.dd.state.claimed === s.t.E ? 0 : V(r.dd.state)));
+      if (-opp > best) { best = -opp; moves = [i]; } else if (-opp === best) moves.push(i);
+    }
+    return moves;
+  }
+
+  // ---- safe-phase search (who is forced to open first?) -------------------
+  function safeValue(c, memo) {
+    const k = keyOf(c);
+    if (memo.has(k)) return memo.get(k);
+    if ((++work & 15) === 0 && Date.now() > deadline) throw 'budget';
+    const moves = safeMoves(c);
+    let v;
+    if (!moves.length) v = V(c);
+    else {
+      v = -Infinity;
+      for (const m of moves) {
+        c.edges[m] = 1; for (const b of c.t.edgeBoxes[m]) c.sides[b]++;
+        const r = -safeValue(c, memo);
+        c.edges[m] = 0; for (const b of c.t.edgeBoxes[m]) c.sides[b]--;
+        if (r > v) v = r;
+      }
+    }
+    memo.set(k, v); return v;
+  }
+  function safeSearch(s) {
+    const c = fork(s), memo = new Map(), out = [];
+    for (const m of safeMoves(c)) {
+      c.edges[m] = 1; for (const b of c.t.edgeBoxes[m]) c.sides[b]++;
+      out.push({ m, v: -safeValue(c, memo) });
+      c.edges[m] = 0; for (const b of c.t.edgeBoxes[m]) c.sides[b]--;
+    }
+    return out;
+  }
+  function withBudget(ms, f, fallback) {
+    work = 0; deadline = Date.now() + ms;
+    try { return f(); } catch (e) { if (e === 'budget') return fallback(); throw e; }
+    finally { if (vg.size > 300000) vg.clear(); }
+  }
+
+  // ---- policies ------------------------------------------------------------
+  function novice(s, rnd) {
+    const caps = captureMoves(s);
+    if (caps.length) return pick(caps, rnd);
+    const safe = safeMoves(s);
+    if (safe.length && rnd() < 0.45) return pick(safe, rnd); // sometimes careful, often not
+    return pick(E.legalMoves(s), rnd);
+  }
+
+  function intermediate(s, rnd) {
+    const caps = captureMoves(s);
+    if (caps.length) return pick(caps, rnd);
+    const safe = safeMoves(s);
+    if (safe.length) return pick(safe, rnd);
+    // everything gives something away: give the least, with a little noise
+    const scored = E.legalMoves(s).map((m) => ({ m, c: giveawayCost(s, m) + rnd() * 0.6 }));
+    scored.sort((a, b) => a.c - b.c);
+    return scored[0].m;
+  }
+
+  function advanced(s, rnd) {
+    const caps = captureMoves(s);
+    const safe = safeMoves(s);
+    const cheapest = () => {
+      const scored = E.legalMoves(s).map((m) => ({ m, c: giveawayCost(s, m) }));
+      const min = Math.min(...scored.map((x) => x.c));
+      return pick(scored.filter((x) => x.c === min).map((x) => x.m), rnd);
+    };
+
+    if (caps.length) {
+      // All-but-two: decline the tail of a chain when keeping control pays.
+      if (!safe.length) {
+        const pat = ddPattern(s);
+        if (pat) {
+          const d = fork(s); setEdge(d, pat.eFar); setEdge(d, pat.eA);
+          if (d.claimed < d.t.E) {
+            const W = withBudget(500, () => V(d), () => null);
+            if (W !== null && (-2 - W) > (2 + W)) return pat.eFar;
+          }
+        }
+      }
+      return firstCapture(s);
+    }
+
+    if (safe.length) {
+      if (safe.length <= 16) {
+        const scored = withBudget(700, () => safeSearch(s), () => null);
+        if (scored && scored.length) {
+          const best = Math.max(...scored.map((x) => x.v));
+          return pick(scored.filter((x) => x.v === best).map((x) => x.m), rnd);
+        }
+      }
+      // Early game: favour edges touching emptier boxes (keeps options open).
+      const w = safe.map((m) => {
+        let k = 0; for (const b of s.t.edgeBoxes[m]) k += s.sides[b];
+        return { m, k: k + rnd() * 1.5 };
+      });
+      w.sort((a, b) => a.k - b.k);
+      return w[0].m;
+    }
+
+    // Nothing safe: open whatever costs least once chains and control are counted.
+    const moves = withBudget(700, () => bestOpening(s), () => null);
+    return moves && moves.length ? pick(moves, rnd) : cheapest();
+  }
+
+  const POLICIES = { novice, intermediate, advanced };
+  function chooseMove(s, level, rnd) {
+    rnd = rnd || Math.random;
+    const f = POLICIES[level];
+    if (!f) throw new Error('Unknown AI level ' + level);
+    const m = f(s, rnd);
+    if (s.edges[m]) throw new Error('AI chose occupied edge');
+    return m;
+  }
+
+  const api = { chooseMove, captureMoves, safeMoves, components, loonyValue, giveawayCost };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.AI = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* ==========================================================================
+   LEVELS — pure data. Board size and AI policy only; one engine runs them all.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const LEVELS = [
+    { id: 1, name: 'First Box',     rows: 3, cols: 3, ai: 'novice',       tutorial: true },
+    { id: 2, name: 'Small Board',   rows: 4, cols: 4, ai: 'novice' },
+    { id: 3, name: 'Open Field',    rows: 5, cols: 5, ai: 'intermediate' },
+    { id: 4, name: 'Full Board',    rows: 6, cols: 6, ai: 'intermediate' },
+    { id: 5, name: 'Big Board',     rows: 7, cols: 7, ai: 'advanced' },
+    { id: 6, name: 'The Long Game', rows: 8, cols: 8, ai: 'advanced' }
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = LEVELS;
+  else root.LEVELS = LEVELS;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* ==========================================================================
+   PERSISTENCE — unlocks, best results, tutorial flag. localStorage, guarded.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const KEY = 'fourth-side.progress.v1';
+
+  function makeStore(storage, levelCount) {
+    const fresh = () => ({ unlocked: 1, best: {}, won: {}, tutorialDone: false });
+    let data = fresh();
+    function load() {
+      try {
+        const raw = storage && storage.getItem(KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          data = Object.assign(fresh(), d);
+          data.unlocked = Math.max(1, Math.min(levelCount, data.unlocked | 0));
+        }
+      } catch (e) { data = fresh(); }
+      return data;
+    }
+    function save() { try { storage && storage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode etc. */ } }
+    /** Stronger = bigger margin, then more of your own boxes. */
+    function better(a, b) {
+      if (!b) return true;
+      const ma = a.p - a.a, mb = b.p - b.a;
+      return ma !== mb ? ma > mb : a.p > b.p;
+    }
+    /** Record a finished game. Returns {newBest, unlockedNext}. Never removes unlocks. */
+    function record(levelId, p, a) {
+      const res = { p, a }, prev = data.best[levelId];
+      const newBest = better(res, prev);
+      if (newBest) data.best[levelId] = res;
+      let unlockedNext = false;
+      if (p > a) {
+        data.won[levelId] = true;
+        if (levelId < levelCount && data.unlocked < levelId + 1) { data.unlocked = levelId + 1; unlockedNext = true; }
+      }
+      save();
+      return { newBest, unlockedNext };
+    }
+    function isUnlocked(id) { return id <= data.unlocked; }
+    function setTutorialDone() { data.tutorialDone = true; save(); }
+    function reset() { data = fresh(); save(); }
+    load();
+    return { load, record, isUnlocked, setTutorialDone, reset, get data() { return data; }, KEY };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { makeStore };
+  else root.Store = { makeStore };
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* ==========================================================================
+   GESTURE — turns a pointer stroke into drawing intent. Pure: no DOM and no
+   game rules. Coordinates are grid units (dot (r,c) sits at x=c, y=r).
+
+   It reports two independent things:
+   1. intent  — start dot + snapped direction (up/down/left/right) → one edge.
+                This is what a normal turn commits.
+   2. path    — the chain of dot-to-dot edges the stroke actually passed
+                through (A→B→C→D gives AB, BC, CD). Not used by the rules yet;
+                kept so a future multi-edge variant needs no new input code.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const DIRS = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] };
+
+  const DEFAULTS = {
+    startRadius: 0.55,  // how far from a dot a press may land and still grab it
+    deadZone: 0.2,      // movement needed before any direction is chosen
+    diagRatio: 1.35,    // |major| / |minor| needed to call an axis clearly
+    diagWait: 90,       // ms to wait on a near-diagonal before taking the dominant axis
+    pathRadius: 0.3,    // how close the stroke must pass a dot to count as visiting it
+    sampleStep: 0.08    // interpolation step so fast strokes can't skip dots
+  };
+
+  /** Edge leaving dot (r,c) in a direction, or null if it leaves the board. */
+  function edgeFrom(rows, cols, r, c, dir) {
+    const [dx, dy] = DIRS[dir], r2 = r + dy, c2 = c + dx;
+    if (r2 < 0 || r2 >= rows || c2 < 0 || c2 >= cols) return null;
+    return dx ? { o: 'h', r, c: Math.min(c, c2) } : { o: 'v', r: Math.min(r, r2), c };
+  }
+
+  function nearestDot(rows, cols, x, y) {
+    const c = Math.max(0, Math.min(cols - 1, Math.round(x)));
+    const r = Math.max(0, Math.min(rows - 1, Math.round(y)));
+    return { r, c, d: Math.hypot(x - c, y - r) };
+  }
+
+  function createTracker(rows, cols, options) {
+    const o = Object.assign({}, DEFAULTS, options);
+    let active = false, start = null, dir = null, ambiguousSince = 0;
+    let last = null, path = [], dotsVisited = [];
+
+    function begin(x, y, t) {
+      const n = nearestDot(rows, cols, x, y);
+      if (n.d > o.startRadius) { active = false; return null; }
+      active = true; start = { r: n.r, c: n.c }; dir = null; ambiguousSince = 0;
+      last = { x, y }; path = []; dotsVisited = [{ r: n.r, c: n.c }];
+      return snapshot();
+    }
+
+    // --- 1. directional intent from the start dot --------------------------
+    function updateDirection(x, y, t, releasing) {
+      const dx = x - start.c, dy = y - start.r, ax = Math.abs(dx), ay = Math.abs(dy);
+      if (Math.hypot(dx, dy) < o.deadZone) { dir = null; ambiguousSince = 0; return; }
+      const major = Math.max(ax, ay), minor = Math.min(ax, ay);
+      const dominant = ax >= ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      const clear = minor === 0 || major / minor >= o.diagRatio;
+      if (clear) { dir = dominant; ambiguousSince = 0; return; }
+      // near-diagonal: keep a direction already chosen on the same axis family,
+      // otherwise wait briefly for a clearer signal before committing to one.
+      if (dir && sameSign(dir, dx, dy)) return;
+      if (!ambiguousSince) ambiguousSince = t;
+      if (releasing || t - ambiguousSince >= o.diagWait) dir = major > minor * 1.02 ? dominant : dir;
+    }
+    function sameSign(d, dx, dy) {
+      return (d === 'right' && dx > 0) || (d === 'left' && dx < 0) || (d === 'down' && dy > 0) || (d === 'up' && dy < 0);
+    }
+
+    // --- 2. continuous path through adjacent dots ---------------------------
+    function visit(x, y) {
+      const tip = dotsVisited[dotsVisited.length - 1];
+      const prev = dotsVisited[dotsVisited.length - 2];
+      const n = nearestDot(rows, cols, x, y);
+      if (n.d > o.pathRadius) return;
+      if (n.r === tip.r && n.c === tip.c) return;
+      if (prev && n.r === prev.r && n.c === prev.c) { dotsVisited.pop(); path.pop(); return; } // backtrack
+      if (Math.abs(n.r - tip.r) + Math.abs(n.c - tip.c) !== 1) return; // only orthogonal neighbours
+      const d = n.c > tip.c ? 'right' : n.c < tip.c ? 'left' : n.r > tip.r ? 'down' : 'up';
+      path.push(edgeFrom(rows, cols, tip.r, tip.c, d));
+      dotsVisited.push({ r: n.r, c: n.c });
+    }
+
+    function move(x, y, t) {
+      if (!active) return null;
+      // walk from the last sample to this one so a fast flick still visits every dot
+      const dist = Math.hypot(x - last.x, y - last.y), steps = Math.max(1, Math.ceil(dist / o.sampleStep));
+      for (let i = 1; i <= steps; i++) visit(last.x + (x - last.x) * i / steps, last.y + (y - last.y) * i / steps);
+      last = { x, y };
+      updateDirection(x, y, t, false);
+      return snapshot();
+    }
+
+    function end(x, y, t) {
+      if (!active) return null;
+      if (x !== undefined) { move(x, y, t); updateDirection(x, y, t, true); }
+      const s = snapshot(); active = false;
+      s.done = true;
+      return s;
+    }
+    function cancel() { const s = active ? snapshot() : null; active = false; if (s) { s.done = true; s.cancelled = true; s.edge = null; } return s; }
+
+    function snapshot() {
+      const edge = dir ? edgeFrom(rows, cols, start.r, start.c, dir) : null;
+      return {
+        start: { ...start }, dir,
+        edge,                         // snapped intent (null = none yet / off-board)
+        outside: !!dir && !edge,      // pointed off the board
+        path: path.map((e) => ({ ...e })),
+        dots: dotsVisited.map((d) => ({ ...d }))
+      };
+    }
+
+    return { begin, move, end, cancel, get active() { return active; }, options: o };
+  }
+
+  const api = { createTracker, edgeFrom, nearestDot, DEFAULTS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Gesture = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>/* ==========================================================================
+   TOSS — fair 50/50 choice of who moves first. One random byte from
+   crypto.getRandomValues(); its low bit decides. 256 values split evenly, so
+   there is no modulo bias. Takes no game context on purpose: level, score
+   history, difficulty and board size cannot influence it.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+  const HUMAN = 1, AI = 2;
+  function firstPlayer(source) {
+    const c = source || (typeof crypto !== 'undefined' ? crypto : null);
+    if (!c || typeof c.getRandomValues !== 'function') {
+      // every supported browser has Web Crypto; this only guards odd embeds
+      console.warn('crypto.getRandomValues unavailable; using Math.random for the toss');
+      return Math.random() < 0.5 ? HUMAN : AI;
+    }
+    const b = new Uint8Array(1);
+    c.getRandomValues(b);
+    return (b[0] & 1) ? AI : HUMAN;
+  }
+  const api = { firstPlayer, HUMAN, AI };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Toss = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+/* ==========================================================================
+   INTERFACE — renderer + flow. Talks to Engine/AI/Store; holds no rules.
+
+   FUTURE IDEAS (deliberately not built — scope freeze):
+   - optional soft pencil/paper sound set with a mute toggle
+   - "show last AI move" toggle, and move-by-move undo on novice boards
+   - two-player pass-and-play on one device
+   - post-game replay scrubber that highlights the chain/control turning point
+   - tutorial follow-up on chains and the "leave two" trick for levels 5–6
+   - rectangular (non-square) board sizes, already supported by the engine
+   ========================================================================== */
+{
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const store = Store.makeStore((() => { try { return window.localStorage; } catch (e) { return null; } })(), LEVELS.length);
+const HUMAN = Engine.HUMAN, AIP = Engine.AI;
+
+/* deterministic wobble so strokes look hand-drawn but never jitter on redraw */
+const hash = (a, b) => { let x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+
+/* ---------------------------- renderer ---------------------------------- */
+function edgeEnds(t, i) {
+  const { o, r, c } = t.coords(i);
+  return o === 'h' ? [c, r, c + 1, r] : [c, r, c, r + 1];
+}
+function strokePath(t, i) {
+  const [x1, y1, x2, y2] = edgeEnds(t, i), h = t.coords(i).o === 'h';
+  const w = hash(i, t.E) * 0.045, s = 0.07;
+  const mx = (x1 + x2) / 2 + (h ? 0 : w), my = (y1 + y2) / 2 + (h ? w : 0);
+  const a = h ? [x1 + s, y1 + hash(i, 2) * 0.02] : [x1 + hash(i, 2) * 0.02, y1 + s];
+  const b = h ? [x2 - s, y2 + hash(i, 3) * 0.02] : [x2 + hash(i, 3) * 0.02, y2 - s];
+  return `M${a[0].toFixed(3)} ${a[1].toFixed(3)}Q${mx.toFixed(3)} ${my.toFixed(3)} ${b[0].toFixed(3)} ${b[1].toFixed(3)}`;
+}
+function drawStroke(layer, t, i, p, animate) {
+  const g = el('g', { class: 'stk p' + p + (animate ? ' new' : '') }, layer);
+  const d = strokePath(t, i);
+  el('path', { d, class: 'm', pathLength: 1 }, g);
+  el('path', { d, class: 'g', pathLength: 1, transform: 'translate(0 -0.012)' }, g); // marker sheen
+  return g;
+}
+function drawBox(layer, t, b, p, animate) {
+  const bc = b % t.bw, br = Math.floor(b / t.bw), x = bc, y = br;
+  const g = el('g', { class: 'bx p' + p + (animate ? ' new' : '') }, layer);
+  el('rect', { class: 'wash', x: x + 0.07, y: y + 0.07, width: 0.86, height: 0.86, rx: 0.06 }, g);
+  // pattern: you = single diagonal hatch, AI = cross hatch (not colour-only)
+  const hs = [];
+  for (let k = 0.25; k < 1.7; k += 0.25) hs.push(`M${x + 0.1 + Math.max(0, k - 0.8)} ${y + 0.1 + Math.min(k, 0.8)}L${x + 0.1 + Math.min(k, 0.8)} ${y + 0.1 + Math.max(0, k - 0.8)}`);
+  el('path', { class: 'hatch', d: hs.join('') }, g);
+  if (p === AIP) {
+    const hs2 = [];
+    for (let k = 0.25; k < 1.7; k += 0.25) hs2.push(`M${x + 0.9 - Math.max(0, k - 0.8)} ${y + 0.1 + Math.min(k, 0.8)}L${x + 0.9 - Math.min(k, 0.8)} ${y + 0.1 + Math.max(0, k - 0.8)}`);
+    el('path', { class: 'hatch', d: hs2.join('') }, g);
+  }
+  const cx = x + 0.5, cy = y + 0.5;
+  if (p === HUMAN) el('circle', { class: 'mk', cx, cy, r: 0.19 }, g);
+  else el('path', { class: 'mk', d: `M${cx - 0.17} ${cy - 0.17}L${cx + 0.17} ${cy + 0.17}M${cx + 0.17} ${cy - 0.17}L${cx - 0.17} ${cy + 0.17}` }, g);
+  return g;
+}
+function drawDots(layer, rows, cols) {
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const rr = 0.085 + hash(r, c) * 0.008;
+    el('circle', { class: 'dot', cx: c + hash(c, r) * 0.012, cy: r + hash(r + 9, c) * 0.012, r: rr }, layer);
+    el('circle', { class: 'shine', cx: c - 0.025, cy: r - 0.03, r: rr * 0.32 }, layer);
+  }
+}
+function frame(svg, rows, cols, pad) {
+  svg.textContent = '';
+  svg.setAttribute('viewBox', `${-pad} ${-pad} ${cols - 1 + pad * 2} ${rows - 1 + pad * 2}`);
+}
+/** Static illustration (title art, level thumbnails). */
+function drawPreview(svg, rows, cols, moves) {
+  frame(svg, rows, cols, 0.6);
+  const s = Engine.createGame(rows, cols), L = { b: el('g', {}, svg), s: el('g', {}, svg), d: el('g', {}, svg) };
+  for (const m of moves || []) {
+    const r = Engine.applyMove(s, m);
+    drawStroke(L.s, s.t, m, r.player, false);
+    for (const b of r.completed) drawBox(L.b, s.t, b, r.player, false);
+  }
+  drawDots(L.d, rows, cols);
+}
+
+/* ------------------------------ screens --------------------------------- */
+function show(id) {
+  for (const s of ['title', 'levels', 'game']) $(s).hidden = s !== id;
+  document.body.style.overflow = id === 'game' ? 'hidden' : '';
+  if (id !== 'game') { cancelPending(); $('toss').hidden = true; $('boardWrap').classList.remove('tossing'); tossing = false; }
+}
+function frontier() { // highest unlocked level
+  return LEVELS.find((L) => L.id === store.data.unlocked) || LEVELS[0];
+}
+const AI_LABEL = { novice: 'Novice AI', intermediate: 'Intermediate AI', advanced: 'Advanced AI' };
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+function renderLevels() {
+  const d = store.data;
+  $('levelGrid').innerHTML = LEVELS.map((L) => {
+    const open = store.isUnlocked(L.id), best = d.best[L.id];
+    const res = !open ? `<span class="lock">${LOCK}Win level ${L.id - 1} to unlock</span>`
+      : best ? `<span class="res">${d.won[L.id] ? '<span class="w">Won</span> · ' : ''}Best ${best.p}–${best.a}</span>`
+      : `<span class="meta">Not played yet</span>`;
+    return `<li><button class="lv" data-id="${L.id}" ${open ? '' : 'disabled aria-disabled="true"'}
+      aria-label="Level ${L.id}, ${L.name}, ${L.rows} by ${L.cols} dots, ${AI_LABEL[L.ai]}${open ? (best ? `, best ${best.p} to ${best.a}` : '') : ', locked'}">
+      <span class="n">Level ${L.id}</span><span class="nm">${L.name}</span>
+      <svg data-r="${L.rows}" aria-hidden="true"></svg>
+      <span class="meta">${L.rows}×${L.cols} dots · ${AI_LABEL[L.ai]}</span>${res}</button></li>`;
+  }).join('');
+  for (const svg of $('levelGrid').querySelectorAll('svg[data-r]')) { const n = +svg.dataset.r; drawPreview(svg, n, n, []); }
+  closeReset();
+}
+function closeReset() { $('resetArea').innerHTML = '<button class="link" id="resetBtn">Reset progress</button>'; }
+$('resetArea').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'resetBtn') {
+    $('resetArea').innerHTML = '<span>Erase all unlocks and best results?</span><button class="btn small" id="resetNo">Cancel</button><button class="btn small danger" id="resetYes">Erase</button>';
+    $('resetNo').focus();
+  } else if (id === 'resetNo') { closeReset(); $('resetBtn').focus(); }
+  else if (id === 'resetYes') { store.reset(); renderLevels(); }
+});
+$('levelGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('.lv'); if (!b || b.disabled) return;
+  startLevel(+b.dataset.id);
+});
+$('playBtn').onclick = () => startLevel(frontier().id);
+$('levelsBtn').onclick = () => { renderLevels(); show('levels'); };
+$('levelsBack').onclick = () => show('title');
+$('gameBack').onclick = () => { renderLevels(); show('levels'); };
+$('resLevelsBtn').onclick = () => { renderLevels(); show('levels'); };
+$('replayBtn').onclick = () => startLevel(level.id);
+$('nextBtn').onclick = () => startLevel(level.id + 1);
+
+/* ------------------------------- game ----------------------------------- */
+let level = LEVELS[0], state = null, gen = 0, timers = [], layers = null, hitEls = [], cursor = 0, busy = false;
+let tut = null; // tutorial step state, level 1 only
+const board = $('board');
+
+function later(fn, ms) { const g = gen; const t = setTimeout(() => { if (g === gen) fn(); }, ms); timers.push(t); }
+function cancelPending() { gen++; timers.forEach(clearTimeout); timers = []; }
+
+function startLevel(id) {
+  cancelPending();
+  if (tracker) endGesture();
+  level = LEVELS.find((L) => L.id === id);
+  // Starting player: fair coin, decided here — before any animation exists.
+  const first = Toss.firstPlayer();
+  tossCount++; lastToss = first;
+  state = Engine.createGame(level.rows, level.cols, first);
+  busy = true; tossing = true;
+  $('sheet').hidden = true;
+  $('lvName').textContent = level.name;
+  $('lvMeta').textContent = `Level ${level.id} · ${level.rows}×${level.cols} · ${AI_LABEL[level.ai]}`;
+  $('scYou').textContent = '0'; $('scAi').textContent = '0';
+  resetRestart();
+  buildBoard();
+  tut = level.tutorial && !store.data.tutorialDone ? { step: 0 } : null;
+  setHint('');
+  show('game');
+  setTurnUI();
+  playToss(first, () => {
+    tossing = false; busy = false;
+    if (tut) setHint('Connect two dots.');
+    setTurnUI();
+    if (state.turn === AIP) scheduleAI(450);
+  });
+}
+
+/* Coin flip. The result is already fixed; the animation only reveals it. */
+let tossing = false, tossCount = 0, lastToss = 0;
+function playToss(first, done) {
+  const wrap = $('boardWrap'), box = $('toss'), coin = $('coin'), label = $('tossLabel');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const turns = 1800 + (first === AIP ? 180 : 0); // land on the winner's face
+  box.hidden = false; wrap.classList.add('tossing');
+  label.className = 'tlabel'; label.textContent = '';
+  coin.getAnimations().forEach((a) => a.cancel());
+  const spin = calm ? 0 : 1050;
+  coin.animate([
+    { transform: 'translateY(0) rotateX(0deg) scale(1)' },
+    { transform: `translateY(-70px) rotateX(${turns * 0.55}deg) scale(1.12)`, offset: 0.45 },
+    { transform: `translateY(0) rotateX(${turns}deg) scale(1)` }
+  ], { duration: spin || 1, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' });
+  later(() => {
+    label.textContent = first === HUMAN ? 'You start' : 'AI starts';
+    label.className = 'tlabel show ' + (first === HUMAN ? 'you' : 'ai');
+    $('status').textContent = label.textContent;
+  }, spin + 60);
+  later(() => { box.hidden = true; wrap.classList.remove('tossing'); done(); }, spin + 900);
+}
+
+function buildBoard() {
+  const t = state.t;
+  frame(board, t.rows, t.cols, 0.6);
+  layers = { boxes: el('g', {}, board), strokes: el('g', {}, board), hits: el('g', {}, board), fx: el('g', { 'pointer-events': 'none' }, board), dots: el('g', { 'pointer-events': 'none' }, board) };
+  hitEls = [];
+  for (let i = 0; i < t.E; i++) {
+    const { o, r, c } = t.coords(i);
+    // diamonds between neighbouring dots tile the board: every point maps to exactly one edge
+    const pts = o === 'h' ? [[c, r], [c + 0.5, r - 0.5], [c + 1, r], [c + 0.5, r + 0.5]] : [[c, r], [c + 0.5, r + 0.5], [c, r + 1], [c - 0.5, r + 0.5]];
+    const g = el('g', { class: 'e', 'data-i': i, role: 'button', tabindex: -1, 'aria-label': edgeLabel(t, i) }, layers.hits);
+    el('polygon', { class: 'hit', points: pts.map((p) => p.join(',')).join(' ') }, g);
+    const [x1, y1, x2, y2] = edgeEnds(t, i);
+    el('line', { class: 'pv', x1: o === 'h' ? x1 + 0.12 : x1, y1: o === 'h' ? y1 : y1 + 0.12, x2: o === 'h' ? x2 - 0.12 : x2, y2: o === 'h' ? y2 : y2 - 0.12 }, g);
+    hitEls.push(g);
+  }
+  drawDots(layers.dots, t.rows, t.cols);
+  cursor = 0; hitEls[0].setAttribute('tabindex', 0);
+}
+function edgeLabel(t, i, owner) {
+  const { o, r, c } = t.coords(i);
+  const a = `row ${r + 1} column ${c + 1}`, b = o === 'h' ? `row ${r + 1} column ${c + 2}` : `row ${r + 2} column ${c + 1}`;
+  return `${o === 'h' ? 'Horizontal' : 'Vertical'} line from ${a} to ${b}` + (owner ? `, drawn by ${owner === HUMAN ? 'you' : 'AI'}` : '');
+}
+
+const canPlay = () => state && !busy && state.turn === HUMAN && !Engine.isOver(state);
+
+/* ------------------------- drawing gestures -----------------------------
+   POINTER DOWN → NEAREST DOT → DIRECTIONAL GESTURE → SNAPPED EDGE.
+   Gesture (gesture.js) only interprets the stroke; this controller decides
+   what is legal and commits exactly one edge per normal turn. The traversed
+   path is recorded (lastGesture.path) for a future multi-edge variant. */
+let tracker = null, gestureId = null, diagTimer = 0, lastPt = null, lastGesture = null;
+function toGrid(e) {
+  const m = board.getScreenCTM(); if (!m) return null;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  return { x: p.x, y: p.y };
+}
+function gestureOptions() { // scale forgiving thresholds to the on-screen grid size
+  const unit = board.getScreenCTM()?.a || 60;
+  return { startRadius: Math.min(0.7, Math.max(0.55, 26 / unit)), deadZone: Math.max(0.2, 10 / unit) };
+}
+const edgeIdx = (e) => (e ? Engine.edgeIndex(state, e.o, e.r, e.c) : -1);
+function clearFx() { if (layers) layers.fx.textContent = ''; board.classList.remove('drawing'); }
+function ring(r, c, cls) { el('circle', { class: 'fx-ring p1 ' + cls, cx: c, cy: r, r: 0.2 }, layers.fx); }
+function renderGesture(snap, pt) {
+  layers.fx.textContent = '';
+  if (!snap) return;
+  const { r, c } = snap.start;
+  ring(r, c, '');
+  if (pt) el('line', { class: 'fx-tether', x1: c, y1: r, x2: pt.x, y2: pt.y }, layers.fx);
+  if (!snap.dir) return;
+  const i = edgeIdx(snap.edge);
+  if (i >= 0 && !state.edges[i]) {
+    el('path', { class: 'fx-pv', d: strokePath(state.t, i) }, layers.fx);
+    const [x1, y1, x2, y2] = edgeEnds(state.t, i), far = x1 === c && y1 === r ? [x2, y2] : [x1, y1];
+    el('circle', { class: 'fx-to', cx: far[0], cy: far[1], r: 0.17 }, layers.fx);
+  } else { // occupied or off the board: show a short dashed stub, nothing is spent
+    const d = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] }[snap.dir];
+    el('line', { class: 'fx-no', x1: c + d[0] * 0.16, y1: r + d[1] * 0.16, x2: c + d[0] * 0.42, y2: r + d[1] * 0.42 }, layers.fx);
+  }
+}
+function endGesture() { tracker = null; gestureId = null; clearTimeout(diagTimer); clearFx(); }
+
+board.addEventListener('pointerdown', (e) => {
+  if (gestureId !== null) { // a second finger: treat as a cancel (e.g. pinch attempt)
+    if (e.pointerId !== gestureId) { tracker && tracker.cancel(); endGesture(); }
+    return;
+  }
+  if (!canPlay() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const pt = toGrid(e); if (!pt) return;
+  const tr = Gesture.createTracker(state.rows, state.cols, gestureOptions());
+  const snap = tr.begin(pt.x, pt.y, e.timeStamp);
+  if (!snap) return;
+  e.preventDefault();
+  tracker = tr; gestureId = e.pointerId; lastPt = pt;
+  try { board.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+  board.classList.add('drawing');
+  renderGesture(snap, pt);
+});
+board.addEventListener('pointermove', (e) => {
+  if (gestureId === null) { // mouse hover: show which dot a press would grab
+    if (e.pointerType !== 'mouse' || !canPlay() || !layers) return;
+    const pt = toGrid(e); if (!pt) return;
+    const n = Gesture.nearestDot(state.rows, state.cols, pt.x, pt.y), near = n.d <= gestureOptions().startRadius;
+    layers.fx.textContent = ''; board.classList.toggle('near', near);
+    if (near) ring(n.r, n.c, 'hov');
+    return;
+  }
+  if (e.pointerId !== gestureId || !tracker) return;
+  e.preventDefault();
+  const pt = toGrid(e); if (!pt) return;
+  lastPt = pt;
+  const snap = tracker.move(pt.x, pt.y, e.timeStamp);
+  renderGesture(snap, pt);
+  clearTimeout(diagTimer);
+  if (snap && !snap.dir) { // holding still on a near-diagonal: re-check once the wait expires
+    const t0 = e.timeStamp;
+    diagTimer = setTimeout(() => { if (tracker) renderGesture(tracker.move(lastPt.x, lastPt.y, t0 + tracker.options.diagWait + 1), lastPt); }, tracker.options.diagWait + 5);
+  }
+});
+board.addEventListener('pointerup', (e) => {
+  if (e.pointerId !== gestureId || !tracker) return;
+  e.preventDefault();
+  const pt = toGrid(e) || lastPt;
+  const snap = tracker.end(pt.x, pt.y, e.timeStamp);
+  const i = edgeIdx(snap.edge);
+  const legal = i >= 0 && !state.edges[i] && canPlay();
+  lastGesture = { start: snap.start, dir: snap.dir, edge: i, path: snap.path.map(edgeIdx), committed: legal, pointerType: e.pointerType };
+  endGesture();
+  if (legal) playHuman(i);
+});
+for (const ev of ['pointercancel', 'lostpointercapture']) board.addEventListener(ev, (e) => {
+  if (e.pointerId !== gestureId || !tracker) return;
+  tracker.cancel();
+  lastGesture = { cancelled: true, edge: -1, path: [], committed: false, pointerType: e.pointerType };
+  endGesture();
+});
+board.addEventListener('pointerleave', (e) => { if (gestureId === null && e.pointerType === 'mouse') { clearFx(); board.classList.remove('near'); } });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tracker) { tracker.cancel(); endGesture(); } });
+
+/* keyboard: arrows move between open lines, Enter/Space draws */
+board.addEventListener('keydown', (e) => {
+  const g = e.target.closest('.e'); if (!g) return;
+  const dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (dirs[e.key]) { e.preventDefault(); moveCursor(+g.dataset.i, dirs[e.key]); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playHuman(+g.dataset.i); }
+});
+board.addEventListener('focusin', (e) => { const g = e.target.closest('.e'); if (g) setCursor(+g.dataset.i, false); });
+function mid(i) { const [x1, y1, x2, y2] = edgeEnds(state.t, i); return [(x1 + x2) / 2, (y1 + y2) / 2]; }
+function moveCursor(from, [dx, dy]) {
+  const [fx, fy] = mid(from); let best = -1, bs = Infinity;
+  for (let i = 0; i < state.t.E; i++) {
+    if (i === from || state.edges[i]) continue;
+    const [x, y] = mid(i), vx = x - fx, vy = y - fy, along = vx * dx + vy * dy;
+    if (along <= 0.01) continue;
+    const score = along + 2 * Math.abs(vx * dy - vy * dx);
+    if (score < bs) { bs = score; best = i; }
+  }
+  if (best >= 0) setCursor(best, true);
+}
+function setCursor(i, focus) {
+  if (hitEls[cursor]) hitEls[cursor].setAttribute('tabindex', -1);
+  cursor = i; hitEls[i].setAttribute('tabindex', 0);
+  if (focus) hitEls[i].focus();
+}
+function fixCursor() { // keep the roving tab stop on an open line
+  if (!state.edges[cursor]) return;
+  const open = state.edges.findIndex((v) => !v);
+  if (open >= 0) { const had = document.activeElement === hitEls[cursor]; setCursor(open, had); }
+}
+
+/* game surface hygiene: no menus, drags or gesture zoom while playing */
+for (const ev of ['contextmenu', 'dragstart', 'selectstart']) $('game').addEventListener(ev, (e) => e.preventDefault());
+for (const ev of ['gesturestart', 'gesturechange']) $('game').addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+$('game').addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+function playHuman(i) {
+  if (!canPlay()) return;
+  const res = Engine.applyMove(state, i);
+  if (!res.ok) return; // occupied or invalid: nothing happens
+  afterMove(res);
+}
+
+function afterMove(res) {
+  const t = state.t, p = res.player;
+  drawStroke(layers.strokes, t, res.edge, p, true);
+  const g = hitEls[res.edge];
+  g.classList.add('taken'); g.setAttribute('aria-disabled', 'true'); g.setAttribute('aria-label', edgeLabel(t, res.edge, p));
+  fixCursor();
+  for (const b of res.completed) drawBox(layers.boxes, t, b, p, true);
+  if (res.completed.length) {
+    const sc = p === HUMAN ? $('scYou') : $('scAi');
+    sc.textContent = state.score[p];
+    sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump');
+  }
+  tutorialAfter(res);
+
+  if (res.gameOver) { busy = true; setTurnUI(); later(showResults, 750); return; }
+  if (res.extraTurn) flashAgain(p);
+  else setTurnUI();
+  if (state.turn === AIP) scheduleAI(res.extraTurn ? 520 : 650);
+}
+
+function scheduleAI(delay) {
+  busy = true; setTurnUI();
+  later(() => {
+    const t0 = performance.now();
+    const m = AI.chooseMove(state, level.ai);
+    const wait = Math.max(120, delay - (performance.now() - t0));
+    later(() => { busy = false; afterMove(Engine.applyMove(state, m)); }, wait);
+  }, 40); // let the "thinking" state paint before computing
+}
+
+function setTurnUI() {
+  if (tossing) { // nobody is up yet
+    $('plYou').classList.remove('on'); $('plAi').classList.remove('on');
+    board.classList.add('wait');
+    const st = $('status'); st.className = ''; st.dataset.hold = '0'; st.textContent = 'Coin toss';
+    return;
+  }
+  const over = Engine.isOver(state), you = state.turn === HUMAN;
+  $('plYou').classList.toggle('on', !over && you);
+  $('plAi').classList.toggle('on', !over && !you);
+  board.classList.toggle('wait', !canPlay());
+  const st = $('status');
+  if (st.classList.contains('again') && st.dataset.hold === '1') return;
+  st.className = over ? '' : you ? 'you' : 'ai think';
+  st.textContent = over ? 'Done' : you ? 'Your turn' : 'Thinking';
+}
+function flashAgain(p) {
+  const st = $('status');
+  st.dataset.hold = '1';
+  st.className = 'again ' + (p === HUMAN ? 'you' : 'ai');
+  st.textContent = p === HUMAN ? 'Again!' : 'AI again';
+  board.classList.toggle('wait', !canPlay());
+  $('plYou').classList.toggle('on', p === HUMAN); $('plAi').classList.toggle('on', p === AIP);
+  const seq = ++flashSeq; // only the newest flash may clear itself
+  later(() => { if (seq !== flashSeq) return; st.dataset.hold = '0'; setTurnUI(); }, 700);
+}
+let flashSeq = 0;
+
+/* restart: second tap confirms once a game is under way */
+let restartTimer = 0;
+function resetRestart() { clearTimeout(restartTimer); $('restartBtn').classList.remove('ask'); $('restartTxt').textContent = ''; }
+$('restartBtn').onclick = () => {
+  if (!state || state.claimed === 0 || Engine.isOver(state) || $('restartBtn').classList.contains('ask')) { startLevel(level.id); return; }
+  $('restartBtn').classList.add('ask'); $('restartTxt').textContent = 'Restart?';
+  restartTimer = setTimeout(resetRestart, 2500);
+};
+
+/* ----------------------------- tutorial --------------------------------- */
+function setHint(text) { const h = $('hint'); h.textContent = text; h.classList.toggle('show', !!text); }
+function tutorialAfter(res) {
+  if (!tut) return;
+  if (res.player === HUMAN && res.completed.length) {
+    tut.step = 3; setHint('Complete a box and you play again.');
+    store.setTutorialDone();
+    later(() => { if (tut && tut.step === 3) { setHint(''); tut = null; } }, 3200);
+    return;
+  }
+  if (tut.step === 0 && res.player === HUMAN) { tut.step = 1; setHint(''); }
+  if (tut.step >= 1 && tut.step < 3) {
+    const ready = state.turn === HUMAN && AI.captureMoves(state).length > 0;
+    setHint(ready ? 'Complete the fourth side to claim a box.' : '');
+  }
+}
+
+/* ----------------------------- results ---------------------------------- */
+function showResults() {
+  busy = false;
+  const p = state.score[HUMAN], a = state.score[AIP], total = state.t.B;
+  if (p + a !== total) console.error('Box total mismatch', p, a, total); // invariant: (rows-1)*(cols-1)
+  const prev = store.data.best[level.id];
+  const r = store.record(level.id, p, a);
+  const win = p > a, tie = p === a;
+  $('resTitle').textContent = win ? 'You win' : tie ? 'Tie game' : 'The AI wins';
+  $('resScore').innerHTML = `<span class="y">${p}</span> – <span class="a">${a}</span>`;
+  $('resScore').setAttribute('aria-label', `You ${p}, AI ${a}`);
+  const next = LEVELS.find((L) => L.id === level.id + 1);
+  const notes = [];
+  if (r.unlockedNext && next) notes.push(`<p class="note unl">Level ${next.id} · ${next.name} is now unlocked.</p>`);
+  else if (win && !next) notes.push('<p class="note unl">Every board cleared.</p>');
+  else if (!win) notes.push(`<p class="note">${tie ? 'Win outright to unlock the next board.' : 'Closing a box gives you another turn — watch what each line hands over.'}</p>`);
+  if (prev && r.newBest) notes.push(`<p class="note">New best on this level (was ${prev.p}–${prev.a}).</p>`);
+  $('resNote').innerHTML = notes.join('');
+  const canNext = next && store.isUnlocked(next.id);
+  $('nextBtn').hidden = !canNext;
+  $('sheet').hidden = false;
+  (canNext ? $('nextBtn') : $('replayBtn')).focus();
+  if (tut && win) { store.setTutorialDone(); tut = null; }
+  setHint('');
+}
+
+/* ------------------------------- boot ------------------------------------ */
+(() => { // title art: a 4x4 board mid-game
+  const s = Engine.createGame(4, 4), t = s.t, H = t.hIdx, V = t.vIdx;
+  drawPreview($('titleArt'), 4, 4, [H(0, 0), H(1, 0), V(0, 0), V(0, 1), H(0, 1), H(3, 2), H(1, 1), V(1, 3), H(2, 2), V(2, 2), V(2, 3), V(0, 3), H(1, 2), H(0, 2), V(0, 2), V(1, 0)]);
+})();
+renderLevels();
+show('title');
+// read-only hook for automated tests / debugging
+window.FourthSide = { get state() { return state; }, get level() { return level; }, get lastGesture() { return lastGesture; }, get lastToss() { return lastToss; }, get tossCount() { return tossCount; }, get tossing() { return tossing; }, gestureOptions: () => gestureOptions() };
+}
+</script>
+</body>
+</html>
