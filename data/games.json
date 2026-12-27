@@ -10,7 +10,7 @@
       "status": "experimental",
       "visibility": "published",
       "playApproved": true,
-      "playUrl": "https://on-the-averages.github.io/marshmallow-playtest/",
+      "playUrl": "https://ontheaverages.com/marshmallow-playtest/",
       "buildVersion": null,
       "updated": null,
       "artwork": {
@@ -43,7 +43,7 @@
       "status": "experimental",
       "visibility": "published",
       "playApproved": true,
-      "playUrl": "https://on-the-averages.github.io/little-library-playtest/",
+      "playUrl": "https://ontheaverages.com/little-library-playtest/",
       "buildVersion": null,
       "updated": null,
       "artwork": {
@@ -72,7 +72,7 @@
       "playUrl": "play/fourth-side/index.html",
       "playLabel": "Play Fourth Side",
       "buildVersion": null,
-      "updated": "2026-12-12",
+      "updated": "2026-12-27",
       "artwork": {
         "src": "assets/art/fourth-side.jpg",
         "alt": "Fourth Side: a hand-drawn dots and boxes grid with blue circles and red crosses in the finished boxes.",
