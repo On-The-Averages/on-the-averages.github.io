@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "marshmallow-escape",
+      "title": "Marshmallow Escape",
+      "tagline": "You were almost a s'more.",
+      "description": "Get off the stick, down to the ground and across the campground, back to the bag and your friends. The dog has other ideas. The place is enormous, there's more than one way home, and your marshmallow sometimes stops to look at you for help.",
+      "genre": "Mobile adventure",
+      "status": "experimental",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "https://on-the-averages.github.io/marshmallow-playtest/",
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/marshmallow-escape.jpg",
+        "alt": "Marshmallow Escape key art: a smiling marshmallow runs from a happy dog through a campground at night, beneath the game's title.",
+        "poster": "assets/art/marshmallow-poster.jpg",
+        "dot": "assets/home/dot-marshmallow.jpg",
+        "preview": "assets/games/marshmallow/stare.jpg"
+      },
+      "accent": "#c98a3c",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [
+        "It's early and it changes often. If something breaks, there's a bug report button in the game.",
+        "From an idea by Kyle's daughter."
+      ],
+      "placeholder": false,
+      "playLabel": "Play the public beta",
+      "landing": "marshmallow-escape.html",
+      "note": "Free public beta. Runs in your browser."
+    },
+    {
+      "id": "little-library",
+      "title": "The Little Library",
+      "tagline": "He'll tidy up after you. He won't take orders.",
+      "description": "A tiny librarian tidies a tiny library. You can nudge, tilt and shake it. He'll clean up after you. He will not take orders.",
+      "genre": "Cozy diorama",
+      "status": "experimental",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "https://on-the-averages.github.io/little-library-playtest/",
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/little-library.jpg",
+        "alt": "The Little Library: a small librarian in glasses stands beside his desk and tall bookshelves, with a cat asleep on the rug.",
+        "dot": "assets/home/dot-library.jpg"
+      },
+      "accent": "#8a4a22",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [],
+      "placeholder": false,
+      "playLabel": "Play the early build"
+    },
+    {
+      "id": "fourth-side",
+      "title": "Fourth Side",
+      "tagline": "Dots and boxes, with a computer that holds a grudge.",
+      "description": "Draw a line. Try not to draw the third side of anything. Six boards, from a quick 3×3 to an 8×8 that will make you miss an appointment, against an opponent that gets steadily less polite.",
+      "genre": "Pencil-and-paper strategy",
+      "status": "experimental",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "play/fourth-side/index.html",
+      "playLabel": "Play Fourth Side",
+      "buildVersion": null,
+      "updated": "2026-12-12",
+      "artwork": {
+        "src": "assets/art/fourth-side.jpg",
+        "alt": "Fourth Side: a hand-drawn dots and boxes grid with blue circles and red crosses in the finished boxes.",
+        "dot": "assets/home/dot-fourth-side.jpg"
+      },
+      "accent": "#2f63a0",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [
+        "Still being worked on. Your progress is saved in your own browser."
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "odyssey",
+      "title": "Odyssey",
+      "tagline": "A stubborn little spacecraft and a great deal of gravity.",
+      "description": "Land a stubborn little spacecraft called Byrd. You get a throttle, some thrusters, not quite enough fuel and a great deal of gravity.",
+      "genre": "Lunar lander",
+      "status": "coming-soon",
+      "visibility": "published",
+      "playApproved": false,
+      "playUrl": null,
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/odyssey.jpg",
+        "alt": "Odyssey: a small lander descends toward a lit pad between dark lunar mountains.",
+        "dot": "assets/home/dot-odyssey.jpg"
+      },
+      "accent": "#4f6b5a",
+      "platforms": [
+        "Browser"
+      ],
+      "devNotes": [],
+      "placeholder": false
+    },
+    {
+      "id": "fourth-side-3d",
+      "title": "Fourth Side 3D",
+      "tagline": "Dots and boxes. The boxes are now actual boxes.",
+      "description": "Dots and boxes on a block you can turn with your finger. Close a square and it's yours. Then somebody closes the cube around it, and it's theirs.",
+      "genre": "Pencil-and-paper strategy, minus the paper",
+      "status": "in-development",
+      "visibility": "published",
+      "playApproved": false,
+      "playUrl": null,
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/fourth-side-3d.jpg",
+        "alt": "Fourth Side 3D: a half-finished block of dots and marker lines, with blue circles and red crosses on the squares each side has claimed.",
+        "dot": "assets/home/dot-fourth-side-3d.jpg"
+      },
+      "accent": "#2f63a0",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [
+        "The picture is from the working prototype.",
+        "We're still testing how the scoring should treat a stolen square."
+      ],
+      "placeholder": false
+    },
+    {
+      "id": "brawler",
+      "title": "The Brawler",
+      "tagline": "Walk down the street. Have a disagreement.",
+      "description": "Half side-scrolling brawler, half one-on-one fighting game. It's a work in progress with new fighters on the way, so what you see here is a teaser, not the game. The real name comes later too.",
+      "genre": "Brawler and fighting game hybrid",
+      "status": "in-development",
+      "visibility": "published",
+      "playApproved": false,
+      "playUrl": null,
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/brawler.jpg",
+        "alt": "Teaser art: two silhouetted fighters trade blows in front of a sunset skyline, under two health bars.",
+        "dot": "assets/home/dot-brawler.jpg"
+      },
+      "accent": "#d8375f",
+      "platforms": [
+        "Browser"
+      ],
+      "devNotes": [
+        "Teaser art. The finished game will look different."
+      ],
+      "placeholder": false
+    }
+  ]
+}

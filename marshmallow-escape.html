@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Marshmallow Escape</title>
+<meta name="description" content="You were almost a s'more. Wiggle off the stick, cross the campground and get home to the bag. Free public beta in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Averages">
+<meta property="og:title" content="Marshmallow Escape">
+<meta property="og:description" content="You were almost a s'more. Wiggle off the stick, cross the campground and get home to the bag. Free public beta in your browser.">
+<meta property="og:url" content="https://ontheaverages.com/marshmallow-escape.html">
+<meta property="og:image" content="https://ontheaverages.com/assets/art/marshmallow-escape.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0d22">
+<meta name="apple-mobile-web-app-title" content="OTA Arcade">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/games/marshmallow/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/games/marshmallow/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/games/marshmallow/page.css">
+<script type="module" src="assets/games/marshmallow/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">On The Averages</a>
+  <a href="games.html">All games</a>
+</header>
+<main id="main">
+<section class="hero">
+  <picture><source media="(max-width: 700px)" srcset="assets/games/marshmallow/hero-tall.jpg"><img class="shot" src="assets/games/marshmallow/hero.jpg" alt="In the game: a wide-eyed marshmallow hangs upside down on a roasting stick, glowing from the fire below. Behind him a black and white spaniel pants happily." width="1600" height="800"></picture>
+  <div class="embers" aria-hidden="true"></div>
+  <div class="lead">
+    <h1><span>Marshmallow</span> <span>Escape</span></h1>
+    <p class="big">You were almost a s'more.</p>
+    <a class="play" href="https://on-the-averages.github.io/marshmallow-playtest/">Play the public beta</a>
+  </div>
+</section>
+
+<section class="evening">
+  <h2>It was such a nice evening.</h2>
+  <div class="panels">
+    <figure><img src="assets/games/marshmallow/wake.jpg" alt="The marshmallow opens his eyes, upside down on the stick." loading="lazy"><figcaption>You wake up. Everything is the wrong way round.</figcaption></figure>
+    <figure><img src="assets/games/marshmallow/fire.jpg" alt="Looking down: the stick points into a campfire ringed with rocks." loading="lazy"><figcaption>There's a fire. It's directly under your head.</figcaption></figure>
+    <figure><img src="assets/games/marshmallow/stare.jpg" alt="The spaniel sits very still behind the stick and stares at the marshmallow." loading="lazy"><figcaption>There's a dog. He's being so patient.</figcaption></figure>
+  </div>
+</section>
+
+<section class="stick">
+  <div class="words">
+    <h2>First, get off the stick.</h2>
+    <p>It takes 16 jumps. It takes 16 in the game, too, so consider this training.</p>
+    <p class="count" role="status"><b id="count">0</b> of 16 <span id="line">He believes in you.</span></p>
+    <button id="jump" type="button">JUMP!</button>
+    <label class="sound"><input type="checkbox" id="sound"> Squishy sounds</label>
+  </div>
+  <svg id="scene" viewBox="0 0 420 440" role="img" aria-label="A marshmallow upside down on a stick above a campfire.">
+    <defs>
+      <linearGradient id="mm" x2="0" y2="1"><stop stop-color="#e2933f"/><stop offset=".17" stop-color="#f3c489"/><stop offset=".3" stop-color="#fff4e2"/><stop offset="1" stop-color="#ffe3cf"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#ff9a3c" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle class="glow" cx="225" cy="330" r="200" fill="url(#glow)"/>
+    <ellipse cx="215" cy="412" rx="195" ry="22" fill="#1c1430"/>
+    <g fill="#6d5a68"><path d="M92 412q-6-34 26-38 32 0 32 38zM288 412q0-38 34-38 28 4 24 38z"/><path d="M58 418q-2-26 22-28 22 2 22 28zM334 418q0-26 24-28 20 2 20 28z" fill="#54445a"/></g>
+    <g class="flames"><path d="M225 268c14 42 52 62 52 104 0 28-24 44-52 44s-52-16-52-44c0-42 38-62 52-104z" fill="#f4621f"/><path d="M226 316c8 28 30 40 30 66 0 20-14 32-30 32s-30-12-30-32c0-26 22-38 30-66z" fill="#ffab2e"/><path d="M225 356c5 14 15 22 15 36 0 12-7 20-15 20s-15-8-15-20c0-14 10-22 15-36z" fill="#ffe58a"/></g>
+    <path d="M330-10L236 246l-6 26 16-18L346-4z" fill="#8a5230"/>
+    <g id="mallow" transform="translate(262 176)"><g id="turn"><g id="squash">
+      <g transform="rotate(180)"><g id="tilt" transform="rotate(20)">
+        <rect x="-46" y="-50" width="92" height="100" rx="26" fill="url(#mm)"/>
+        <path d="M-46-20v-4c0-16 10-26 26-26h40c16 0 26 10 26 26v4c-22 12-70 12-92 0z" fill="#c8742a" opacity=".55"/>
+        <g class="eyes" fill="#231510"><ellipse cx="-17" cy="4" rx="7.5" ry="10"/><ellipse cx="17" cy="4" rx="7.5" ry="10"/><g fill="#fff"><circle cx="-14.5" cy="0" r="2.8"/><circle cx="19.5" cy="0" r="2.8"/></g></g>
+        <ellipse id="mouth" cx="0" cy="23" rx="6" ry="4" fill="#231510"/>
+        <g fill="#ff9d8a" opacity=".55"><ellipse cx="-31" cy="18" rx="8" ry="5"/><ellipse cx="31" cy="18" rx="8" ry="5"/></g>
+      </g></g>
+    </g></g></g>
+  </svg>
+</section>
+
+<section class="scale">
+  <div class="words">
+    <h2>You're an inch and a half tall. The campground isn't.</h2>
+    <p>Everything below is to scale, including you. That's your real running speed as well. You're giving it everything.</p>
+  </div>
+  <div class="ruler" tabindex="0" role="group" aria-label="Campground drawn to scale. Scrolls sideways on small screens.">
+    <svg viewBox="0 0 430 172" role="img" aria-label="Side view, to scale: a tiny marshmallow hops past a pine cone, a cooler, a camp chair, a picnic table and a tent.">
+      <rect y="150" width="430" height="22" fill="#27451f"/><path d="M0 150h430" stroke="#4d7a35" stroke-width="1.4"/>
+      <g id="things">
+        <g fill="#7a4d2a"><path d="M38 150c-3.4-1.6-3.6-5.600 0-8 3.600 2.400 3.400 6.400 0 8z"/></g>
+        <g><rect x="62" y="116" width="66" height="34" rx="3" fill="#c8362f"/><path d="M60 108h70v9H60z" fill="#f3eee4"/><rect x="86" y="126" width="18" height="4" rx="2" fill="#8f1f1c"/></g>
+        <g stroke="#6f7f8d" stroke-width="2" fill="none"><path d="M150 150l36-44M186 150l-36-44M188 106V62"/><path d="M148 106h42V60z" fill="#2f6b52" stroke="none" opacity="0"/><path d="M148 104h42" stroke="#2f6b52" stroke-width="6"/><path d="M189 104V61" stroke="#2f6b52" stroke-width="6"/></g>
+        <g fill="#9a6a3c"><rect x="212" y="75" width="110" height="5"/><rect x="204" y="105" width="126" height="4"/><path d="M232 80h7l-14 70h-7zM295 80h7l14 70h-7z"/></g>
+        <g><path d="M326 150c2-86 40-130 62-130s40 44 42 130z" fill="#e2702c"/><path d="M388 20c-10 40-22 90-22 130h38c0-40-8-92-16-130z" fill="#3a1a12"/></g>
+      </g>
+      <g fill="#fff" font-size="7.500" font-weight="700" text-anchor="middle"><text x="38" y="136">Pine cone</text><text x="95" y="102">Cooler</text><text x="168" y="52">Chair</text><text x="267" y="69">Table</text><text x="352" y="26">Tent</text></g>
+      <g id="runner" transform="translate(12 150)"><g id="hop"><rect x="-1.650" y="-3.750" width="3.300" height="3.750" rx=".9" fill="#fff4e2"/><path d="M-1.650-2.900q0-.85.9-.85h1.500q.9 0 .9.850z" fill="#d98a3c"/></g><path d="M0-7v-7m-2 5l2 2 2-2" stroke="#ffb35c" stroke-width="1" fill="none"/><text y="-16.500" text-anchor="middle" fill="#ffb35c" font-size="7.500" font-weight="800">You</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="truman">
+  <img src="assets/games/marshmallow/truman.jpg" alt="In the game: Truman, a black and white spaniel, stands over the fallen log, looking for something." width="960" height="454" loading="lazy">
+  <div class="words">
+    <h2>This is Truman. He's a very good boy.</h2>
+    <p>That's the problem. Truman has a wonderful nose, a clear evening and one question: what's that smell?</p>
+    <p>He'll follow you round the table and round the tent. If he gets stuck he'll back out politely and carry on. He isn't mean. He's just found a snack that runs.</p>
+  </div>
+</section>
+
+<section class="plan">
+  <div class="paper">
+    <h2>The plan</h2>
+    <ol>
+      <li><s>Become a s'more</s></li>
+      <li>Get off the stick</li>
+      <li>Act natural around the dog</li>
+      <li>Up the log, along the loose plank</li>
+      <li>Across the table. Do not look down.</li>
+      <li>Jump in the bag</li>
+      <li>Never go camping again</li>
+    </ol>
+  </div>
+  <div class="words">
+    <h2>There's more than one way home.</h2>
+    <p>The campground isn't a racetrack. It's a real place full of ordinary things that happen to be the size of buildings. Go over them, under them or around them. Truman will be doing the same.</p>
+  </div>
+</section>
+
+<section class="home">
+  <img src="assets/games/marshmallow/home.jpg" alt="In the game: a crowd of marshmallow friends waits on the picnic table beside a lantern, in front of the open bag." width="1280" height="720" loading="lazy">
+  <div class="words">
+    <h2>Everyone you know is in that bag.</h2>
+    <p>They left a light on. They saved you a spot. Somebody is going to ask about the tan.</p>
+  </div>
+</section>
+
+<section class="go">
+  <h2>Go home, little guy.</h2>
+  <a class="play" href="https://on-the-averages.github.io/marshmallow-playtest/">Play the public beta</a>
+  <p>Free, in your browser. Turn your phone sideways, or use a keyboard or a controller. It's early and it changes often, so if something breaks, tell us from inside the game.</p>
+</section>
+</main>
+<footer>
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">A game by On The Averages</a>
+  <p>From an idea by Kyle's daughter.</p>
+  <p><a href="games.html">All games</a> <a href="privacy.html">Privacy</a> <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a></p>
+</footer>
+</body>
+</html>
