@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fourth Side</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNmMmViZGQiLz48cGF0aCBkPSJNMTYgNDhWMTZoMzJ2MzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmNjNhMCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE2IDQ4aDMyIiBzdHJva2U9IiNjOTQ4MWQiIHN0cm9rZS13aWR0aD0iNyIvPjxnIGZpbGw9IiMyYjI4MjYiPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjYuNSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjYuNSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iNDgiIHI9IjYuNSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDgiIHI9IjYuNSIvPjwvZz48L3N2Zz4K">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../assets/brand/favicon-32.png">
 <style>
 @font-face{font-family:Kalam;src:url(kalam.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:'Atkinson Hyperlegible';src:url(atkinson-400.woff2);font-weight:400;font-display:swap}
@@ -36,6 +36,81 @@ h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
 </style>
 </head>
 <body>
+<script>
+/* Studio opening for Fourth Side: the On The Averages mark (five circles climbing
+   a line), drawn in the game's own marker, ending in an O and an X. About three
+   seconds, once per page load; a tap or key skips it. Reduced motion gets a still
+   picture. It follows the light or dark theme and knows nothing about the game. */
+(function () {
+  var WORDS = 'On The Averages', SHOW = 2.9, FADE = 0.45;            // seconds
+  var FONT = 'Kalam';
+
+  /* The drawing, in the studio mark's own coordinates, fitted to the screen. */
+  function kit() {
+    var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    var C = dark ? { paper: '#1e1b17', ink: '#ede5d6', dot: '#e2dacb', you: '#82acdf', ai: '#f08a5d', grid: '#ede5d61c' }
+                 : { paper: '#f2ebdd', ink: '#2a2621', dot: '#2b2826', you: '#2f63a0', ai: '#c9481d', grid: '#2a262126' };
+    const DOTS = [[204, 591, 21], [288, 560, 40], [414, 512, 64], [578, 445, 95], [751, 558, 60]];
+    const HIT = [.3, .55, .8, 1.1, 1.55], NAME = 1.95, END = 3.3;
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const run = (t, a, d) => clamp((t - a) / d);
+    const out = u => 1 - (1 - u) ** 3;
+    const pop = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
+    const TAU = Math.PI * 2;
+    const rnd = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    function fit(c, w, h, fn) { const k = Math.min(w / 790, h / 640); c.save(); c.translate(w / 2 - 515 * k, h / 2 - 545 * k); c.scale(k, k); fn(k); c.restore(); }
+    function line(c, x1, y1, x2, y2, u, wd, col) { if (u <= 0) return; c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 + (x2 - x1) * u, y1 + (y2 - y1) * u); c.stroke(); }
+    function disc(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, TAU); c.fill(); }
+    function title(c, t, font, col, y = 775) { const u = out(run(t, NAME, .35)); if (!u) return; c.globalAlpha = u; c.font = font; c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('On The Averages', 515, y + (1 - u) * 14); c.globalAlpha = 1; }
+    function wobble(c, x1, y1, x2, y2, u, wd, col, bow = 6) { if (u <= 0) return; const L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L * bow, ny = (x2 - x1) / L * bow; c.lineCap = 'round';
+      c.setLineDash([L * u * 1.02, L * 2]); c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2 + nx, (y1 + y2) / 2 + ny, x2, y2); c.stroke();
+      c.strokeStyle = '#ffffff44'; c.lineWidth = wd * .28; c.beginPath(); c.moveTo(x1, y1 - wd * .14); c.quadraticCurveTo((x1 + x2) / 2 + nx, (y1 + y2) / 2 + ny - wd * .14, x2, y2 - wd * .14); c.stroke(); c.setLineDash([]); }
+    function inkDot(c, x, y, r, col = '#2b2826') { disc(c, x, y, r, col); c.globalAlpha *= .4; disc(c, x - r * .3, y - r * .35, r * .26, '#fff'); c.globalAlpha = 1; }
+    function fourth(c, t, w, h) {
+      c.fillStyle = C.paper; c.fillRect(0, 0, w, h);
+      fit(c, w, h, k => {
+        for (let x = -600; x < 1700; x += 60) for (let y = -300; y < 1500; y += 60) disc(c, x, y, 2.4, C.grid);
+        [[0, 1], [1, 2], [2, 3]].forEach(([a, b], i) => wobble(c, DOTS[a][0], DOTS[a][1], DOTS[b][0], DOTS[b][1], out(run(t, HIT[b] - .22, .24)), 13, C.you, i % 2 ? 5 : -5));
+        wobble(c, 165, 651, 865, 651, out(run(t, 1.2, .3)), 13, C.ai, 5); wobble(c, 669, 292, 669, 700, out(run(t, 1.45, .25)), 13, C.ai, -5);
+        DOTS.forEach(([x, y, r], i) => { const u = pop(run(t, i ? HIT[i] : .1, .28)); if (!u) return;
+          if (i < 3) return inkDot(c, x, y, r * u * (i === 2 ? .8 : .85), C.dot);
+          const col = i === 3 ? C.you : C.ai; c.save(); c.translate(x, y); c.scale(u, u); disc(c, 0, 0, r, C.paper); c.globalAlpha = .2; disc(c, 0, 0, r, col); c.globalAlpha = .4; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip();
+          for (let q = -r * 2; q < r * 2; q += 17) { line(c, q, -r, q - r, r, 1, 3, col); if (i === 4) line(c, q, -r, q + r, r, 1, 3, col); } c.restore();
+          c.save(); c.translate(x, y); c.rotate(-1.4); c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = 13; c.beginPath(); c.arc(0, 0, r, 0, TAU * out(run(t, HIT[i], .35))); c.stroke(); c.rotate(1.4);
+          const m = run(t, HIT[i] + .25, .2); if (m) { c.lineWidth = 12; if (i === 3) { c.beginPath(); c.arc(0, 0, r * .42, -1.5, -1.5 + TAU * m); c.stroke(); } else { const a = r * .34; line(c, -a, -a, a, a, clamp(m * 2), 11, col); line(c, a, -a, -a, a, clamp(m * 2 - 1), 11, col); } } c.restore(); });
+        title(c, t, "bold 74px Kalam, cursive", C.ink, 785);
+      });
+    }
+    return { draw: fourth, still: 3.3 };
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css = document.createElement('style');
+  css.textContent = '#ota-opening{position:fixed;inset:0;z-index:2147483000;cursor:pointer;background:light-dark(#f2ebdd,#1e1b17);touch-action:none}' +
+    '#ota-opening.go{animation:ota-out ' + FADE + 's ease ' + (still ? 1.4 : SHOW) + 's forwards}@keyframes ota-out{to{opacity:0;visibility:hidden}}';
+  var box = document.createElement('div'), cv = document.createElement('canvas'), gone = false;
+  box.id = 'ota-opening'; box.setAttribute('role', 'img'); box.setAttribute('aria-label', WORDS); box.appendChild(cv); cv.style.cssText = 'display:block;width:100%;height:100%';
+  document.documentElement.appendChild(css); document.documentElement.appendChild(box);
+  function end() { if (gone) return; gone = true; box.remove(); css.remove(); removeEventListener('resize', size); removeEventListener('keydown', end); }
+  box.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); end(); });
+  box.addEventListener('animationend', end);
+  addEventListener('keydown', end);
+
+  var d = Math.min(devicePixelRatio || 1, 2), resize = null;
+  function size() { if (resize) resize(innerWidth, innerHeight); }
+  addEventListener('resize', size);
+  function start() {
+    if (gone) return;
+    var w = innerWidth, h = innerHeight; cv.width = w * d; cv.height = h * d;
+    var k = kit(), c = cv.getContext('2d'), t0 = performance.now();
+    resize = function (nw, nh) { w = nw; h = nh; cv.width = w * d; cv.height = h * d; };
+    (function frame() { if (gone) return; c.setTransform(d, 0, 0, d, 0, 0); k.draw(c, still ? k.still : (performance.now() - t0) / 1000, w, h); requestAnimationFrame(frame); })();
+    box.className = 'go';
+  }
+  /* Never hold the game up: if the lettering is slow, go without. */
+  var wait = document.fonts ? document.fonts.load("bold 40px '" + FONT + "'").catch(function () {}) : null;
+  Promise.race([wait, new Promise(function (yes) { setTimeout(yes, 700); })]).then(start);
+})();
+</script>
 
 <!-- ============================ TITLE ============================ -->
 <style>
@@ -56,7 +131,6 @@ h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
       <button class="btn main" id="playBtn">Play</button>
       <button class="btn" id="levelsBtn">Levels</button>
     </div>
-    <a class="link" href="../../index.html">On The Averages</a>
   </div>
 </section>
 
@@ -78,6 +152,7 @@ h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
 .lock{display:inline-flex;gap:6px;align-items:center;font-size:14px}
 .lock svg{width:16px;height:16px;margin:0;stroke:currentColor;fill:none;stroke-width:2.2}
 #resetArea{max-width:760px;margin:22px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--soft);font-size:15px}
+.site{margin:6px 0 0;text-align:center;font-size:14px}.site .link{display:inline-block;line-height:44px}
 .link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--soft);min-height:44px;padding:0 8px}
 .btn.small{min-height:44px;padding:6px 16px;font-size:15px}
 .btn.danger{border-color:var(--ai);color:var(--ai)}
@@ -91,6 +166,7 @@ h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
   <div id="resetArea">
     <button class="link" id="resetBtn">Reset progress</button>
   </div>
+  <p class="site"><a class="link" href="../../index.html">OnTheAverages.com</a></p>
 </section>
 
 <!-- ============================= GAME ============================= -->
