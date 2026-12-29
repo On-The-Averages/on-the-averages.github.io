@@ -22,13 +22,13 @@ if (!calm.matches) {
 const BOOKS = [['red', '#a3372c', 88], ['green', '#2f6b52', 76], ['blue', '#33508a', 94], ['brown', '#8a5a2c', 70], ['plum', '#5b3943', 84], ['gold', '#b08d4a', 78], ['teal', '#2f6f78', 92]];
 const LINES = {
   0: 'He\'s reading. Tap a book.', 1: 'He noticed. He always notices.', 2: 'A small sigh. Back it goes.', 3: 'He has looked directly at you.',
-  5: 'He\'s stopped sitting all the way down.', 8: 'He isn\'t cross. He\'s just very, very tidy.', 12: 'He\'s made a note about you. It\'s filed under P, for person.',
+  5: 'He\'s stopped sitting all the way down.', 8: 'He isn\'t mad. He\'s just very, very tidy.', 12: 'He\'s made a note about you. It\'s filed under P, for person.',
   16: 'This is the job now. He accepts that.', 20: 'Twenty. He\'d like you to know the book is fine.', 30: 'Thirty. He\'s going to finish that chapter. Not tonight, though.',
 };
 const ORDERS = [
   ['“Tidy faster.”', 'He heard you. He\'s thinking it over. He\'ll be a while.'], ['“Leave that one on the floor.”', 'He can\'t. It\'s a book. It goes on the shelf.'],
-  ['“Dance.”', 'No.'], ['“Make some tea.”', 'He turned a page instead.'], ['“Please?”', 'That was polite. Still no.'],
-  ['“Read to me.”', 'He\'s reading to himself. It\'s going very well.'], ['“Fine. Do what you like.”', 'He was going to.'],
+  ['“Dance.”', 'No.'], ['“Make some coffee.”', 'He turned a page instead.'], ['“Please?”', 'That was polite. Still no.'],
+  ['“Read to me.”', 'He\'s reading to himself. It\'s going very well.'], ['“Fine. Do what you want.”', 'He was going to.'],
 ];
 const SIGHS = ['Hm.', 'Ah.', '…', 'Tsk.', 'Well.', 'Again?', 'Right.'];
 const stage = $('stage'), man = $('man'), sigh = $('sigh'), shelf = $('books');
@@ -36,11 +36,11 @@ const HOME = 76, wait = (ms) => new Promise((ok) => setTimeout(ok, calm.matches 
 const queue = [];
 let done = 0, busy = false, where = HOME, asked = 0;
 
-const books = BOOKS.map(([name, colour, h], i) => {
+const books = BOOKS.map(([name, color, h], i) => {
   const li = document.createElement('li'), b = document.createElement('button');
   b.type = 'button'; b.className = 'book';
   b.setAttribute('aria-label', `Knock over the ${name} book`);
-  b.style.setProperty('--c', colour); b.style.setProperty('--h', `${h}%`);
+  b.style.setProperty('--c', color); b.style.setProperty('--h', `${h}%`);
   b.addEventListener('click', () => knock(b, i));
   li.append(b); shelf.append(li);
   return b;

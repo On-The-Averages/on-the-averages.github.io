@@ -118,13 +118,13 @@ async function sow(i, p) {
   turn = again ? p : 1 - p;
   busy = false;
   if (turn === 1) {
-    tell(again ? 'CPU · Again' : 'CPU move', again ? 'It gets another go. It knew it would.' : undefined);
+    tell(again ? 'CPU · Again' : 'CPU move', again ? 'It gets another turn. It knew it would.' : undefined);
     draw();
     await wait(again ? 1100 : 700);
     if (g !== gen) return;
     sow(cpuChoice(), 1);
   } else {
-    tell(again ? 'Your store · Go again' : 'Your move', again ? pick(['Last stone in your store. This never gets old.', 'Another go. Try to look surprised.', 'Again. You could do this all day.']) : pick(['Count first. Or don\'t. It\'s your funeral.', 'An empty pit on your side is a trap. Yours, ideally.', 'Take your time. It won\'t.']));
+    tell(again ? 'Your store · Go again' : 'Your move', again ? pick(['Last stone in your store. This never gets old.', 'Another turn. Try to look surprised.', 'Again. You could do this all day.']) : pick(['Count first. Or don\'t. It\'s your funeral.', 'An empty pit on your side is a trap. Yours, ideally.', 'Take your time. It won\'t.']));
     draw();
   }
 }
@@ -136,8 +136,8 @@ function finish() {
   a[6] += mine; a[13] += theirs;
   for (let i = 0; i < 6; i++) { a[i] = 0; a[i + 7] = 0; }
   over = true; busy = false;
-  if (a[6] === a[13]) tell(`Draw · ${a[6]} all`, 'Nobody won. That needs fixing.');
-  else if (a[6] > a[13]) tell(`You win · ${a[6]}–${a[13]}`, 'Well played. The full game has four sets and a friend can take the other side.');
+  if (a[6] === a[13]) tell(`Tie · ${a[6]} each`, 'Nobody won. That needs fixing.');
+  else if (a[6] > a[13]) tell(`You win · ${a[6]}–${a[13]}`, 'Nice game. The full game has four sets and a friend can take the other side.');
   else tell(`CPU wins · ${a[13]}–${a[6]}`, 'It took what it could get. One more?');
   $('again').textContent = 'One more';
   draw();
@@ -165,10 +165,10 @@ a = Array(14).fill(0); draw();
 
 /* ---------- four sets ---------- */
 const SETS = {
-  hearth: ['#cdbb91', 'Hearth. The one that\'s been on the shelf since before you were born.', 'In the game: the Hearth set, a warm wooden board on a sand-coloured table.'],
-  sea: ['#aebec0', 'Sea Glass. Driftwood, and stones somebody definitely found on a beach.', 'In the game: the Sea Glass set, a pale driftwood board with green and blue stones on a grey-blue table.'],
+  hearth: ['#cdbb91', 'Hearth. The one that\'s been on the shelf since before you were born.', 'In the game: the Hearth set, a warm wooden board on a sand-colored table.'],
+  sea: ['#aebec0', 'Sea Glass. Driftwood, and stones somebody definitely found on a beach.', 'In the game: the Sea Glass set, a pale driftwood board with green and blue stones on a gray-blue table.'],
   night: ['#252a2e', 'Night Game. Walnut after dark, for when everyone else has gone to bed.', 'In the game: the Night Game set, a dark walnut board with bright stones on a near-black table.'],
-  candy: ['#d9aaa9', 'Candy Dish. Enamel and sweets. Please don\'t eat the stones.', 'In the game: the Candy Dish set, a cream enamel board with sweet-coloured stones on a pink table.'],
+  candy: ['#d9aaa9', 'Candy Dish. Enamel and candy. Please don\'t eat the stones.', 'In the game: the Candy Dish set, a cream enamel board with candy-colored stones on a pink table.'],
 };
 const choices = [...document.querySelectorAll('.chooser button')];
 for (const b of choices) b.addEventListener('click', () => {

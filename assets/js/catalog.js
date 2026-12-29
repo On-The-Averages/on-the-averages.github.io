@@ -156,7 +156,7 @@ export function visibleGames(games, opts = {}) {
   return games.filter((g) => isListed(g, opts));
 }
 
-/** Preview mode is only honoured on a local development host. */
+/** Preview mode is only honored on a local development host. */
 export function isPreviewAllowed(location) {
   if (!location) return false;
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
