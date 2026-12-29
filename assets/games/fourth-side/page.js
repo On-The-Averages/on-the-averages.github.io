@@ -165,17 +165,17 @@ function finish() {
   toy.classList.add('wait');
   if (trap) say('Four to nothing. You drew one line. That\'s the third side for you.');
   else if (y > a) say(`${y} to ${a}. You win. I wasn't really trying. (I was.)`, YOU);
-  else if (y === a) say('Two all. A tie. In the real game that doesn\'t open the next board.');
+  else if (y === a) say('Two to two. A tie. In the real game that doesn\'t open the next board.');
   else say(`${a} to ${y}. I'd say good game, but I was there.`);
   trap = false; round++;
-  const b = $('again'); b.textContent = round === 1 ? 'A fair one, then' : 'Again'; b.hidden = false;
+  const b = $('again'); b.textContent = round === 1 ? 'Okay, a fair one' : 'Again'; b.hidden = false;
   if (toy.contains(document.activeElement)) b.focus();
 }
 function computer() {
   if (!game.left) return finish();
   const i = think(game), r = play(game, i);
   mark(i, r);
-  if (r.closed.length) say(trap ? TOOK[game.score[AI]] : pick(['Mine.', 'Also mine.', 'Lovely. Thank you.', 'I\'ll have that.']));
+  if (r.closed.length) say(trap ? TOOK[game.score[AI]] : pick(['Mine.', 'Also mine.', 'Perfect. Thank you.', 'I\'ll have that.']));
   if (!game.left) return later(finish, 700);
   if (game.turn === AI) return later(computer, 620);
   if (!r.closed.length) say(T.edgeBoxes[i].some((b) => game.sides[b] === 3) ? 'There. A present. Don\'t think about why.' : pick(['Your turn.', 'Go on.', 'No rush. I have all day.']), YOU);
@@ -186,7 +186,7 @@ function human(i) {
   const gift = !closes(game, i) && gives(game, i), r = play(game, i);
   mark(i, r);
   if (!game.left) { hits(); return later(finish, 500); }
-  if (r.closed.length) { say(pick(['Fine. That one\'s yours. Go again.', 'Yes, all right. Go again.', 'Beginner\'s luck. Go again.']), YOU); hits(toy.dataset.keys === '1'); return; }
+  if (r.closed.length) { say(pick(['Fine. That one\'s yours. Go again.', 'Okay, fine. Go again.', 'Beginner\'s luck. Go again.']), YOU); hits(toy.dataset.keys === '1'); return; }
   toy.classList.add('wait'); hits();
   say(trap ? 'Oh. You shouldn\'t have.' : gift ? 'A third side. For me?' : pick(['Hm.', 'Sensible.', 'Careful. I like that.']));
   later(computer, trap ? 900 : 620);
@@ -212,7 +212,7 @@ toy.addEventListener('keydown', (e) => {
 });
 $('again').addEventListener('click', () => {
   start();
-  say('Empty board. You start. The real game tosses a coin for it.', YOU);
+  say('Empty board. You start. The real game flips a coin for it.', YOU);
   layers.e.querySelector('.e').focus({ preventScroll: true });
 });
 start();

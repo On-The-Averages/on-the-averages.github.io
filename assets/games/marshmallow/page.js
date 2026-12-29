@@ -21,7 +21,7 @@ if (!calm.matches) {
 /* ---------- 16 jumps ---------- */
 const LINES = {
   0: 'He believes in you.', 1: 'Good. Again.', 3: 'The stick has noticed.', 5: 'It smells like caramel. That\'s you.', 7: 'The dog has tilted his head.',
-  8: 'Halfway. Warm, isn\'t it?', 10: 'Toasted on one side counts as character.', 12: 'Nearly. Don\'t look down.', 14: 'Two more. Look a bit braver.', 15: 'ONE MORE.',
+  8: 'Halfway. Warm, isn\'t it?', 10: 'Toasted on one side counts as character.', 12: 'Almost. Don\'t look down.', 14: 'Two more. Look a little braver.', 15: 'ONE MORE.',
   16: 'You\'re off! Now run. The dog can count too.',
 };
 const mallow = $('mallow'), turn = $('turn'), squash = $('squash');
@@ -33,7 +33,7 @@ function noise(name) {
   a.currentTime = 0;
   a.play().catch(() => {});
 }
-const along = (k) => [262 - k * 1.5, 176 + k * 4]; // slides down towards the tip
+const along = (k) => [262 - k * 1.5, 176 + k * 4]; // slides down toward the tip
 const place = ([x, y]) => mallow.setAttribute('transform', `translate(${x} ${y})`);
 
 function reset() {

@@ -98,7 +98,7 @@ function statusExplainer(status) {
   return {
     playable: 'Playable: a build approved for anyone to try.',
     experimental: 'Experimental: an early build. Expect rough edges and changes between visits.',
-    'coming-soon': 'Coming soon: nearly there. Not playable here yet.',
+    'coming-soon': 'Coming soon: almost there. Not playable here yet.',
     'in-development': 'In Development: being built. Not playable here yet.',
   }[status] ?? STATUSES[status];
 }
