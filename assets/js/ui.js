@@ -4,6 +4,7 @@
 import { STATUSES, isPreviewAllowed } from './catalog.js';
 import { REVIEW_BUILD } from './site-config.js';
 import { setupInstall } from './install.js';
+import { startCounting } from './count.js';
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -57,6 +58,7 @@ export function artwork(game, { eager = false } = {}) {
 
 export function setupChrome() {
   setupInstall();
+  startCounting();
   const here = location.pathname.split('/').pop() || 'index.html';
   for (const a of document.querySelectorAll('.site-nav a')) {
     const target = a.getAttribute('href');

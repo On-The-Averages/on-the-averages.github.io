@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-set="hearth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://ota-visit-counter.kwipert.workers.dev; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Mancala.</title>
+<meta name="description" content="A wooden board, 48 stones and one rule everybody argues about. Four sets, one or two players. Free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Averages">
+<meta property="og:title" content="Mancala.">
+<meta property="og:description" content="A wooden board, 48 stones and one rule everybody argues about. Four sets, one or two players. Free in your browser.">
+<meta property="og:url" content="https://ontheaverages.com/mancala.html">
+<meta property="og:image" content="https://ontheaverages.com/assets/art/mancala.jpg">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="743">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#cdbb91">
+<meta name="apple-mobile-web-app-title" content="OTA Arcade">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/games/mancala/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/games/mancala/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/games/mancala/page.css">
+<script type="module" src="assets/games/mancala/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">On The Averages</a>
+  <a href="games.html">All games</a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <h1>Mancala.</h1>
+    <p class="caps">Four sets · One or two players</p>
+    <p class="big">Pick up some stones. Put them down again, one at a time. People have done this for a very long time and nobody has got bored yet.</p>
+    <a class="play" data-play="mancala" href="https://ontheaverages.com/play/mancala/">Play Mancala</a>
+  </div>
+  <img class="shot" src="assets/games/mancala/hero.jpg" alt="In the game: a wooden mancala board lies open in the Hearth set, mid-game, with coloured stones in the pits and a count beside each one." width="1400" height="800">
+</section>
+
+<section class="open">
+  <h2>It starts shut.</h2>
+  <div class="panels">
+    <figure><img src="assets/games/mancala/unfold.jpg" alt="In the game: the board swings open on its hinge, one half still in shadow." width="640" height="560" loading="lazy"><figcaption>Press Start and the board unfolds. It lands with a clack.</figcaption></figure>
+    <figure><img src="assets/games/mancala/hand.jpg" alt="In the game: one pit is empty and its stones are in the hand above the board, under the words You lift 4." width="640" height="560" loading="lazy"><figcaption>You lift a whole pit. All of it. No leaving one behind for later.</figcaption></figure>
+    <figure><img src="assets/games/mancala/again.jpg" alt="In the game: one yellow stone sits in the store at the end of the board and the pits on your side are ringed in gold." width="640" height="560" loading="lazy"><figcaption>Last stone in your store? Go again. That's the good bit.</figcaption></figure>
+  </div>
+</section>
+
+<section class="try">
+  <div class="words">
+    <h2>Go on. Just one.</h2>
+    <p>This is the real game, a bit smaller. <span class="wide">The bottom row is yours and so is the store on the right.</span><span class="tall">The left column is yours and so is the store at the bottom.</span> Stones travel anticlockwise. The computer has the other side and no manners.</p>
+    <button id="again" class="btn" type="button">New round</button>
+  </div>
+  <div class="table">
+    <div class="status" role="status"><p class="say caps" id="say">Your move</p><p class="quip" id="quip">Any pit on your side. Your third pit has exactly enough stones to reach the store. Just saying.</p></div>
+    <p class="who caps" id="who-cpu"><span aria-hidden="true">◀</span> CPU</p>
+    <div class="board" id="board" role="group" aria-label="Mancala board"></div>
+    <p class="who caps you" id="who-you">You <span aria-hidden="true">▶</span></p>
+  </div>
+</section>
+
+<section class="sets">
+  <div class="words">
+    <h2>Four sets. Same argument.</h2>
+    <p>The rules don't change. The mood does. Pick one here and the whole page changes with it. In the game, it remembers which one you like.</p>
+  </div>
+  <div class="chooser" role="group" aria-label="Choose a set">
+    <button type="button" data-set="hearth" aria-pressed="true"><span class="mini"><i></i><i></i><i></i><i></i></span><b>Hearth</b><small>Wood &amp; mineral</small></button>
+    <button type="button" data-set="sea" aria-pressed="false"><span class="mini"><i></i><i></i><i></i><i></i></span><b>Sea Glass</b><small>Driftwood &amp; glass</small></button>
+    <button type="button" data-set="night" aria-pressed="false"><span class="mini"><i></i><i></i><i></i><i></i></span><b>Night Game</b><small>Walnut after dark</small></button>
+    <button type="button" data-set="candy" aria-pressed="false"><span class="mini"><i></i><i></i><i></i><i></i></span><b>Candy Dish</b><small>Enamel &amp; sweets</small></button>
+  </div>
+  <figure class="setshot">
+    <img id="setshot" src="assets/games/mancala/set-hearth.jpg" alt="In the game: the Hearth set, a warm wooden board on a sand-coloured table." width="1000" height="572" loading="lazy">
+    <figcaption id="setline">Hearth. The one that's been on the shelf since before you were born.</figcaption>
+  </figure>
+</section>
+
+<section class="phone">
+  <img src="assets/games/mancala/phone.jpg" alt="In the game, on a phone held upright: the board stands tall, with the CPU's store at the top and yours at the bottom, and four stones in the hand beside it." width="440" height="1074" loading="lazy">
+  <div class="words">
+    <h2>One or two players. One board.</h2>
+    <p>Play the computer, or put the phone on the table between you and play the person opposite.</p>
+    <p>Turn the phone and the board stays where it is, like a board would. Only the words turn round to face you.</p>
+    <p>Every click, clack and rattle is made by the game as it goes. There isn't a single sound file in it.</p>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="card">
+    <p class="caps">The rules · All of them</p>
+    <h2>Read once. Argue forever.</h2>
+    <ol>
+      <li>Four stones in every pit. Twelve pits. Two stores.</li>
+      <li>Lift every stone from one of your pits.</li>
+      <li>Drop them one by one, going round. Skip the other player's store.</li>
+      <li>Last stone in your own store: go again.</li>
+      <li>Last stone in an empty pit on your side: take it, and everything in the pit opposite.</li>
+      <li>When one side runs out, the other side keeps what's left.</li>
+      <li>Most stones wins. Loser says “one more”.</li>
+    </ol>
+  </div>
+  <div class="words">
+    <h2>The computer isn't a genius.</h2>
+    <p>It takes what it can get, loves an extra turn and checks what it's leaving you. That's all. It's beatable.</p>
+    <p>It will still empty your best pit in one move and say nothing about it.</p>
+  </div>
+</section>
+
+<section class="go">
+  <h2>Just one more.</h2>
+  <a class="play" data-play="mancala" href="https://ontheaverages.com/play/mancala/">Play Mancala</a>
+  <p>Free, in your browser, on a phone or a computer. No sign-up. A round takes a few minutes, which is how it gets you.</p>
+</section>
+</main>
+<footer>
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">A game by On The Averages</a>
+  <p><a href="games.html">All games</a> <a href="privacy.html">Privacy</a> <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a></p>
+</footer>
+</body>
+</html>

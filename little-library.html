@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://ota-visit-counter.kwipert.workers.dev; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>The Little Library</title>
+<meta name="description" content="A tiny librarian tidies a tiny library. Nudge it, tilt it, shake it. He'll tidy up after you. He won't take orders. Early build, free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Averages">
+<meta property="og:title" content="The Little Library">
+<meta property="og:description" content="A tiny librarian tidies a tiny library. Nudge it, tilt it, shake it. He'll tidy up after you. He won't take orders. Early build, free in your browser.">
+<meta property="og:url" content="https://ontheaverages.com/little-library.html">
+<meta property="og:image" content="https://ontheaverages.com/assets/art/little-library.jpg">
+<meta property="og:image:width" content="883">
+<meta property="og:image:height" content="588">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#19110d">
+<meta name="apple-mobile-web-app-title" content="OTA Arcade">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/games/little-library/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/games/little-library/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/games/little-library/page.css">
+<script type="module" src="assets/games/little-library/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">On The Averages</a>
+  <a href="games.html">All games</a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <h1><span>The Little</span> <span>Library</span></h1>
+    <p class="big">He'll tidy up after you. He won't take orders.</p>
+    <a class="play" data-play="little-library" href="https://ontheaverages.com/little-library-playtest/">Play the early build</a>
+  </div>
+  <div class="house">
+    <img src="assets/games/little-library/hero.jpg" alt="In the game: a tall, narrow library at night, three floors of bookshelves under an attic. On the ground floor a small white-haired librarian reads in a red armchair, with a ginger cat asleep on the floor beside him." width="800" height="1295">
+    <div class="motes" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="evening">
+  <h2>It was such a quiet evening.</h2>
+  <div class="panels">
+    <figure><img src="assets/games/little-library/reading.jpg" alt="In the game: the librarian reads in his armchair beside a tidy bookcase. The cat is asleep." loading="lazy" width="600" height="600"><figcaption>He's reading. Everything is where it goes.</figcaption></figure>
+    <figure><img src="assets/games/little-library/mess.jpg" alt="In the game: a pile of books lies on the floor in front of the bookcase, next to the cat. The librarian looks up from his chair." loading="lazy" width="460" height="460"><figcaption>Then some books fall off a shelf. On their own, apparently.</figcaption></figure>
+    <figure><img src="assets/games/little-library/up.jpg" alt="In the game: the librarian stands up from his armchair, hands on his hips, frowning at the pile of books." loading="lazy" width="460" height="460"><figcaption>He isn't cross. He'd just like to know who.</figcaption></figure>
+  </div>
+</section>
+
+<section class="toy">
+  <div class="words">
+    <h2>Go on. Knock one over.</h2>
+    <p>You can push anything in the library. You can't tell him anything. Try both.</p>
+    <p class="tally" role="status"><span><b id="count">0</b> put back</span> <span><b id="obeyed">0</b> orders obeyed</span></p>
+    <p id="line">He's reading. Tap a book.</p>
+    <button id="order" type="button">Give him an order</button>
+    <p id="reply" role="status"></p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="case"></div>
+    <ul class="books" id="books" aria-label="A shelf of books. Press one to knock it over."></ul>
+    <div class="rug"></div>
+    <svg class="chair" viewBox="0 0 100 110" aria-hidden="true"><path d="M14 104V34q0-26 36-26t36 26v70z" fill="#8f342a"/><path d="M4 104V58q0-10 10-10t10 10v46zM76 104V58q0-10 10-10t10 10v46z" fill="#b5483a"/><rect x="22" y="66" width="56" height="20" rx="8" fill="#c9584a"/></svg>
+    <div class="man sit" id="man">
+      <svg viewBox="0 0 100 160" role="img" aria-label="A small librarian with white hair, round glasses and a moustache.">
+        <g class="legs" fill="#2e2620"><rect x="34" y="112" width="13" height="42" rx="5"/><rect x="53" y="112" width="13" height="42" rx="5"/><path d="M28 150h20v10H26zM52 150h20l2 10H52z"/></g>
+        <path d="M22 82q-12 14-8 34l10-2q-2-14 6-24zM78 82q12 14 8 34l-10-2q2-14-6-24z" fill="#f4eee2"/>
+        <path d="M26 74q24-10 48 0l4 46H22z" fill="#6b4a2e"/><path d="M50 78v40" stroke="#c9a45a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <rect class="read-book" x="32" y="92" width="36" height="22" rx="2" fill="#f4eee2" stroke="#33508a" stroke-width="4"/>
+        <rect class="held-book" id="held" x="72" y="84" width="14" height="34" rx="2" fill="#33508a"/>
+        <circle cx="50" cy="44" r="31" fill="#e8b890"/>
+        <path d="M17 44q-8-22 10-32 4-12 23-10t24 10q16 8 9 32-4-18-20-22-14 6-30 2-10 4-16 20z" fill="#f2efe8"/>
+        <g class="eyes" fill="#2e2620"><circle cx="38" cy="46" r="3.5"/><circle cx="62" cy="46" r="3.5"/></g>
+        <g fill="none" stroke="#5a4630" stroke-width="2.4"><circle cx="38" cy="46" r="9"/><circle cx="62" cy="46" r="9"/><path d="M47 46h6"/></g>
+        <path class="brow" d="M28 34l16 5M72 34l-16 5" stroke="#f2efe8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 62q9-9 18-2 9-7 18 2-9 7-18 2-9 5-18-2z" fill="#f2efe8"/>
+      </svg>
+    </div>
+    <span class="sigh" id="sigh" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="shake">
+  <img src="assets/games/little-library/shake.jpg" alt="In the game: the room mid-shake. Books lean and tumble on the shelves, the librarian throws his arms out in his chair, and the cat is on its feet." width="819" height="1141" loading="lazy">
+  <div class="words">
+    <h2>Then tilt the whole building.</h2>
+    <p>Tap a book and it slides out. Swipe a row and it goes sideways. Tilt your phone and the room tilts with it. Shake your phone and so does everything he owns.</p>
+    <p>He throws his arms out and holds on. The cat gets up, looks at you for a while, and goes back to sleep. Then he starts again from the bottom shelf.</p>
+    <p>No phone to shake? There's a button. He'd rather you didn't know that.</p>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="words">
+    <h2>You have all the power and none of the say.</h2>
+    <p>There's no score and nothing to win. There's a small man with a book he would like to finish, and there's you.</p>
+    <p>Leave him alone and he reads, turns the page and minds his own business. He's worth watching then, too. It just doesn't last, does it?</p>
+  </div>
+  <div class="card">
+    <h2>The Little Library</h2>
+    <dl>
+      <dt>Borrower</dt><dd>You</dd>
+      <dt>May</dt><dd>Tap, swipe, tilt, shake</dd>
+      <dt>May not</dt><dd><s>Give instructions</s></dd>
+      <dt>Fines</dt><dd>One long look</dd>
+      <dt>Due back</dt><dd>No hurry</dd>
+    </dl>
+    <span class="stamp" aria-hidden="true">RETURNED</span>
+  </div>
+</section>
+
+<section class="back">
+  <img src="assets/games/little-library/tidy.jpg" alt="In the game: the librarian walks along the bookcase with his back to us, on his way to the books on the floor. His armchair is empty." width="520" height="460" loading="lazy">
+  <div class="words">
+    <h2>He always puts it back.</h2>
+    <p>Every book has a place and he knows all of them. He'll pick it up, look it over and slide it home. Then he'll go and sit down.</p>
+    <p>He hasn't sat down yet, has he? You're still here.</p>
+  </div>
+</section>
+
+<section class="go">
+  <h2>Go on, touch something.</h2>
+  <a class="play" data-play="little-library" href="https://ontheaverages.com/little-library-playtest/">Play the early build</a>
+  <p>Free, in your browser. Best on a phone, held upright. It's an early build, so he only tidies the ground floor for now. He can see the rest. He shrugs.</p>
+</section>
+</main>
+<footer>
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">A game by On The Averages</a>
+  <p><a href="games.html">All games</a> <a href="privacy.html">Privacy</a> <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a></p>
+</footer>
+</body>
+</html>
