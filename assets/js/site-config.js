@@ -10,3 +10,6 @@ export const FEEDBACK_ENABLED = false;
 // The visit counter's address, ending in /c. Empty means nothing is counted.
 // Before setting it: services/visit-counter/README.md and docs/privacy.md.
 export const COUNT_URL = 'https://ota-visit-counter.kwipert.workers.dev/c';
+
+// Whether the public build lets search engines list the site. Kyle's call (yes, 2026-12-29).
+export const SEARCH_LISTED = true;
