@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-era="1930s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://ota-visit-counter.kwipert.workers.dev; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ontheaverages.com/downhill-forever.html">
+<title>Downhill Forever · Free browser ski game · On The Averages</title>
+<meta name="description" content="One mountain, six decades of ski clothes. Smash the fence, clear the ravine, buy better skis, go again. Free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Averages">
+<meta property="og:title" content="Downhill Forever">
+<meta property="og:description" content="One mountain, six decades of ski clothes. Smash the fence, clear the ravine, buy better skis, go again. Free in your browser.">
+<meta property="og:url" content="https://ontheaverages.com/downhill-forever.html">
+<meta property="og:image" content="https://ontheaverages.com/assets/art/downhill-forever.jpg">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="743">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2a4a">
+<meta name="apple-mobile-web-app-title" content="OTA Arcade">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/games/downhill-forever/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/games/downhill-forever/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/games/downhill-forever/page.css">
+<script type="module" src="assets/games/downhill-forever/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">On The Averages</a>
+  <a href="games.html">All games</a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <h1>Downhill Forever</h1>
+    <p class="tag">Time tourist skiing</p>
+    <p class="big">There is one mountain. It has been there since the 1930s. You've come back every decade since, dressed for it, and nobody has moved that fence.</p>
+    <a class="play" data-play="downhill-forever" href="https://ontheaverages.com/play/downhill-forever/">Play Downhill Forever</a>
+  </div>
+  <img class="shot" src="assets/games/downhill-forever/hero.jpg" alt="In the game: one skier passes one stand of pines, in six slanted strips. Each strip shows the same moment in a different era, from a 1930s poster to a neon 1980s sunset to a modern trail map." width="1600" height="900">
+</section>
+
+<section class="eras">
+  <div class="words">
+    <h2>Pick a decade.</h2>
+    <p>Same slope, same trees, same fence. New sky, new snow, new sweater. Choose one and this page gets changed too.</p>
+    <div class="chooser" role="group" aria-label="Choose an era">
+      <button type="button" data-era="1930s" aria-pressed="true"><b>1930s</b><small>Wool and nerve</small></button>
+      <button type="button" data-era="1950s" aria-pressed="false"><b>1950s</b><small>Après everything</small></button>
+      <button type="button" data-era="1960s" aria-pressed="false"><b>1960s-70s</b><small>Rainbow, obviously</small></button>
+      <button type="button" data-era="1980s" aria-pressed="false"><b>1980s</b><small>Do not adjust your set</small></button>
+      <button type="button" data-era="1990s" aria-pressed="false"><b>1990s</b><small>Photocopied</small></button>
+      <button type="button" data-era="modern" aria-pressed="false"><b>Modern</b><small>Tasteful at last</small></button>
+    </div>
+  </div>
+  <figure>
+    <img id="run" src="assets/games/downhill-forever/run-1930s.jpg" alt="In the game: the Alpine Village as a 1930s ski poster, with rays of sun behind the peaks." width="1000" height="572" loading="lazy">
+    <figcaption id="line" aria-live="polite">1930s. Skis made of wood, goggles made of optimism.</figcaption>
+  </figure>
+</section>
+
+<section class="try">
+  <div class="words">
+    <h2>Will it break?</h2>
+    <p>On this mountain, speed is a key. Strength times speed is momentum, and everything in your way has a number. Beat the number and it's confetti. Miss it and you are.</p>
+    <p>These are the game's real numbers. Nobody gets hurt. Mostly fences.</p>
+  </div>
+  <div class="rig">
+    <div class="things" id="things" role="group" aria-label="Choose something to ski into"></div>
+    <div class="lane" id="lane" aria-hidden="true"></div>
+    <label class="dial"><span>Speed <output id="mph-out">20 mph</output></span><input id="mph" type="range" min="5" max="90" step="1" value="20"></label>
+    <label class="dial"><span>Strength upgrade <output id="str-out">0 of 10</output></span><input id="str" type="range" min="0" max="10" step="1" value="0"></label>
+    <div class="meter"><p><b id="mom">Momentum 9</b><span id="need">Wooden fence: takes 14</span></p><div class="bar2"><i id="fill"></i><u id="mark"></u></div></div>
+    <button id="hit" class="btn" type="button">Ski into it</button>
+    <p class="quip" id="quip" role="status">The first fence on the mountain. Everybody meets it.</p>
+  </div>
+</section>
+
+<section class="crew">
+  <h2>Twelve riders. Six closets.</h2>
+  <p>They go by number. Pick whoever you like, on skis or a snowboard. Yes, there's a 1930s snowboard. It's a plank with a rope. We know.</p>
+  <img id="riders" src="assets/games/downhill-forever/riders-1930s.webp" alt="The game's twelve riders in their 1930s hats, caps and scarves." width="768" height="256" loading="lazy">
+</section>
+
+<section class="moves">
+  <h2>How it usually goes</h2>
+  <div class="panels">
+    <figure><img src="assets/games/downhill-forever/smash.jpg" alt="In the game: a snowboarder in a yellow snowsuit bursts through a wooden fence on a neon grid of snow, and pieces fly everywhere." width="640" height="560" loading="lazy"><figcaption>Go faster. Things that used to stop you become pieces of things.</figcaption></figure>
+    <figure><img src="assets/games/downhill-forever/air.jpg" alt="In the game: a skier in a red checked shirt flies over a deep ravine of jagged gray ice, arms out." width="640" height="560" loading="lazy"><figcaption>Then there's the ravine. It takes 44 mph. It does not take 43.</figcaption></figure>
+    <div class="note">
+      <h3>Fall down. Shop. Repeat.</h3>
+      <p>Every run pays tokens, even the embarrassing ones. Spend them on stronger legs, sharper edges, faster skis or a taller ramp.</p>
+      <p>The mountain never changes. Every tree is where you left it. Your best run comes along as a ghost, just to rub it in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="phone">
+  <img id="start" src="assets/games/downhill-forever/start-1930s.jpg" alt="In the game, on a phone: the 1930s start screen, where you choose skis or a snowboard, one of twelve riders, and an era." width="600" height="1298" loading="lazy">
+  <div class="words">
+    <h2>One thumb is plenty.</h2>
+    <ul>
+      <li><b>Drag</b> to turn.</li>
+      <li><b>Flick up</b> to jump.</li>
+      <li><b>Pull down</b> to tuck. Much faster. Turns like a piano.</li>
+      <li><b>Slide up and hold</b> to pole, for when you've stopped somewhere dumb.</li>
+    </ul>
+    <p>Arrow keys work. So does a controller. The first run teaches you as you ski, and waits politely when you fall over.</p>
+    <p>It's three miles to the lake at the bottom. You will not see it today.</p>
+  </div>
+</section>
+
+<section class="go">
+  <h2>Drop in.</h2>
+  <a class="play" data-play="downhill-forever" href="https://ontheaverages.com/play/downhill-forever/">Play Downhill Forever</a>
+  <p>Free, in your browser, on a phone or a computer. No sign-up. It's a big mountain, so it's a big download. Give it a minute on a phone.</p>
+</section>
+</main>
+<footer>
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">A game by On The Averages</a>
+  <p><a href="games.html">All games</a> <a href="privacy.html">Privacy</a> <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a> <a href="https://ko-fi.com/ontheaverages" rel="noopener noreferrer" data-tip>Grown-ups: support the studio ↗</a></p>
+</footer>
+</body>
+</html>

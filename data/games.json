@@ -123,6 +123,37 @@
       "note": "Free. Runs in your browser."
     },
     {
+      "id": "downhill-forever",
+      "title": "Downhill Forever",
+      "tagline": "One mountain. Six decades of ski clothes.",
+      "description": "Ski or snowboard down one enormous mountain, from the 1930s to now. Speed plus strength breaks fences, then trees, then things that really shouldn't break. Fall down, buy better skis, go again.",
+      "genre": "Downhill skiing",
+      "status": "experimental",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "https://ontheaverages.com/play/downhill-forever/",
+      "playLabel": "Play Downhill Forever",
+      "buildVersion": null,
+      "updated": null,
+      "artwork": {
+        "src": "assets/art/downhill-forever.jpg",
+        "alt": "Downhill Forever: one skier passes a stand of pines, cut into six slanted strips, each drawn in the style of a different decade.",
+        "dot": "assets/home/dot-downhill-forever.jpg",
+        "preview": "assets/games/downhill-forever/run-1980s.jpg"
+      },
+      "accent": "#1b2a4a",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [
+        "Still being built. Your progress is saved in your own browser."
+      ],
+      "placeholder": false,
+      "landing": "downhill-forever.html",
+      "note": "Free early build. Runs in your browser."
+    },
+    {
       "id": "odyssey",
       "title": "Odyssey",
       "tagline": "A stubborn little spacecraft and a great deal of gravity.",
