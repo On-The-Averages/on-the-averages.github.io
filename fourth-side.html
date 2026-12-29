@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://ota-visit-counter.kwipert.workers.dev; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Fourth Side</title>
+<meta name="description" content="Dots and boxes, with a computer that holds a grudge. Six boards, one rule, and a third side you really shouldn't draw. Free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On The Averages">
+<meta property="og:title" content="Fourth Side">
+<meta property="og:description" content="Dots and boxes, with a computer that holds a grudge. Six boards, one rule, and a third side you really shouldn't draw. Free in your browser.">
+<meta property="og:url" content="https://ontheaverages.com/fourth-side.html">
+<meta property="og:image" content="https://ontheaverages.com/assets/art/fourth-side.jpg">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="880">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2ebdd">
+<meta name="apple-mobile-web-app-title" content="OTA Arcade">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/games/fourth-side/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/games/fourth-side/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/games/fourth-side/page.css">
+<script type="module" src="assets/games/fourth-side/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">On The Averages</a>
+  <a href="games.html">All games</a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <h1>Fourth Side</h1>
+    <p class="big">Dots and boxes, with a computer that holds a grudge.</p>
+    <a class="play" data-play="fourth-side" href="play/fourth-side/index.html">Play Fourth Side</a>
+    <p class="fine">Free. Runs in your browser. No sign-up.</p>
+  </div>
+  <figure class="sheet">
+    <img src="assets/games/fourth-side/board.jpg" alt="In the game: a 7 by 7 board of dots half filled with blue and red marker lines. Ten boxes hold a red cross and five hold a blue circle." width="900" height="701">
+    <figcaption>Blue is you. You're the one with five.</figcaption>
+  </figure>
+</section>
+
+<section class="rules">
+  <h2>The rules fit on a napkin.</h2>
+  <ol class="napkins">
+    <li><svg data-sketch="line" role="img" aria-label="Two dots joined by one blue line."></svg><p>Draw a line between two dots. That's your turn.</p></li>
+    <li><svg data-sketch="box" role="img" aria-label="A box with all four sides drawn and a blue circle inside."></svg><p>Draw the fourth side of a box and it's yours. You also go again.</p></li>
+    <li><svg data-sketch="count" role="img" aria-label="A finished board: three red crosses and one blue circle."></svg><p>Most boxes wins. This one isn't close.</p></li>
+  </ol>
+  <p class="aside">That's all of them. You learned this game on the back of a maths book. So did the computer, and it kept the book.</p>
+</section>
+
+<section class="third">
+  <div class="words">
+    <h2>Whatever you do, don't draw the third side.</h2>
+    <p>Three sides is a box with the door open. Whoever goes next walks in, takes it, and gets another turn for their trouble.</p>
+    <p>Here's a board where that's all that's left. It's your move. Sorry.</p>
+    <p class="say" id="say" role="status">Your move. Pick a line. Any line.</p>
+    <button id="again" type="button" hidden>A fair one, then</button>
+  </div>
+  <div class="desk">
+    <div class="hud" aria-hidden="true"><span class="you"><i>O</i> You <b id="scYou">0</b></span><span class="ai"><b id="scAi">0</b> AI <i>X</i></span></div>
+    <svg id="toy" role="group" aria-label="A small dots and boxes board. Tab to a line, or use the arrow keys, and press Enter to draw it."></svg>
+  </div>
+</section>
+
+<section class="boards">
+  <img class="phone" src="assets/games/fourth-side/levels.jpg" alt="In the game: the level list, with six boards from First Box, 3 by 3 dots, to The Long Game, 8 by 8 dots." width="520" height="1287" loading="lazy">
+  <div class="words">
+    <h2>Six boards. They get bigger. It gets better.</h2>
+    <ol class="ladder">
+      <li><b>First Box</b><span>3×3 dots</span><em>Novice AI</em></li>
+      <li><b>Small Board</b><span>4×4 dots</span><em>Novice AI</em></li>
+      <li><b>Open Field</b><span>5×5 dots</span><em>Intermediate AI</em></li>
+      <li><b>Full Board</b><span>6×6 dots</span><em>Intermediate AI</em></li>
+      <li><b>Big Board</b><span>7×7 dots</span><em>Advanced AI</em></li>
+      <li><b>The Long Game</b><span>8×8 dots</span><em>Advanced AI</em></li>
+    </ol>
+    <p>Win a board to open the next one. A tie doesn't count. We asked.</p>
+    <p>The Novice makes mistakes. The Advanced one will hand you two boxes with a smile, and you should worry about why.</p>
+  </div>
+</section>
+
+<section class="shots">
+  <h2>How it tends to go.</h2>
+  <div class="panels">
+    <figure><img src="assets/games/fourth-side/mid.jpg" alt="In the game: level 4, Full Board, part way through. You have 4 boxes, the AI has 10, and it is your turn." width="520" height="1125" loading="lazy"><figcaption>It's your turn. That isn't always good news.</figcaption></figure>
+    <figure><img src="assets/games/fourth-side/lose.jpg" alt="In the game: the results card on First Box reads The AI wins, 1 to 3, with a tip about what each line hands over." width="520" height="1125" loading="lazy"><figcaption>It offers advice afterwards. It means well. Probably.</figcaption></figure>
+    <figure class="night"><img src="assets/games/fourth-side/night.jpg" alt="In the game: The Long Game in dark mode, an 8 by 8 board of pale lines on a dark page. You lead 6 to 3." width="520" height="1125" loading="lazy"><figcaption>Paper by day, desk lamp by night. And look, you're ahead.</figcaption></figure>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="paper">
+    <h2>Small print, in pencil</h2>
+    <ul>
+      <li>Drag from one dot to the next. Or use the arrow keys and Enter.</li>
+      <li>A coin toss decides who starts. The coin is fair. We checked that too.</li>
+      <li>Your progress is saved in your own browser. Nobody else gets a copy.</li>
+      <li>No account, no ads, no timer. Take as long as you like. It will wait.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="go">
+  <h2>Go on. Draw a line.</h2>
+  <a class="play" data-play="fourth-side" href="play/fourth-side/index.html">Play Fourth Side</a>
+  <p>Free, on a phone or a computer. It's still being worked on, so the boards may change.</p>
+  <p class="next">Too flat for you? <a href="game.html?id=fourth-side-3d">Fourth Side 3D</a> is in development.</p>
+</section>
+</main>
+<footer>
+  <a class="maker" href="index.html"><img src="assets/brand/ota-mark-interim.png" alt="" width="32" height="32">A game by On The Averages</a>
+  <p><a href="games.html">All games</a> <a href="privacy.html">Privacy</a> <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a></p>
+</footer>
+</body>
+</html>

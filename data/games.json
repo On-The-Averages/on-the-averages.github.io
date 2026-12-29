@@ -49,7 +49,8 @@
       "artwork": {
         "src": "assets/art/little-library.jpg",
         "alt": "The Little Library: a small librarian in glasses stands beside his desk and tall bookshelves, with a cat asleep on the rug.",
-        "dot": "assets/home/dot-library.jpg"
+        "dot": "assets/home/dot-library.jpg",
+        "preview": "assets/games/little-library/reading.jpg"
       },
       "accent": "#8a4a22",
       "platforms": [
@@ -58,7 +59,9 @@
       ],
       "devNotes": [],
       "placeholder": false,
-      "playLabel": "Play the early build"
+      "playLabel": "Play the early build",
+      "landing": "little-library.html",
+      "note": "Free early build. Best on a phone, held upright."
     },
     {
       "id": "fourth-side",
@@ -86,7 +89,38 @@
       "devNotes": [
         "Still being worked on. Your progress is saved in your own browser."
       ],
-      "placeholder": false
+      "placeholder": false,
+      "landing": "fourth-side.html",
+      "note": "Free. Your progress stays in your own browser."
+    },
+    {
+      "id": "mancala",
+      "title": "Mancala.",
+      "tagline": "Pick up. Sow. Just one more.",
+      "description": "A wooden board, 48 stones and one rule everybody argues about. Play the computer or the person across the table. Four sets, from Hearth to Candy Dish.",
+      "genre": "Board game",
+      "status": "playable",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "https://ontheaverages.com/play/mancala/",
+      "playLabel": "Play Mancala",
+      "buildVersion": null,
+      "updated": "2026-12-27",
+      "artwork": {
+        "src": "assets/art/mancala.jpg",
+        "alt": "Mancala: a wooden board lies open mid-game, with coloured stones in its pits and a count beside each one.",
+        "dot": "assets/home/dot-mancala.jpg",
+        "preview": "assets/games/mancala/set-night.jpg"
+      },
+      "accent": "#8a5a2b",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [],
+      "placeholder": false,
+      "landing": "mancala.html",
+      "note": "Free. Runs in your browser."
     },
     {
       "id": "odyssey",
@@ -136,7 +170,7 @@
       ],
       "devNotes": [
         "The picture is from the working prototype.",
-        "We're still testing how the scoring should treat a stolen square."
+        "Two ways to score. In Takeover, closing a cube takes its squares' points too. In Freehold, points you've earned stay yours."
       ],
       "placeholder": false
     },

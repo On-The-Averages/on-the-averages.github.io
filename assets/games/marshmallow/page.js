@@ -1,6 +1,9 @@
 // Marshmallow Escape landing page: embers, the 16-jump stick, and a run across
 // the campground at the game's own scale and speed.
 import { isPreviewAllowed } from '../../js/catalog.js';
+import { startCounting } from '../../js/count.js';
+
+startCounting();
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');

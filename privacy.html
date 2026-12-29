@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://ota-visit-counter.kwipert.workers.dev; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Privacy · On The Averages</title>
@@ -47,7 +47,9 @@
   <h1>Privacy</h1>
   <p class="lede">Some of our players are children. We design this site so it doesn't need to know who anyone is.</p>
   <h2>What this site collects today</h2>
-  <p><strong>Nothing.</strong> This site has no accounts, cookies, analytics, ads or third-party scripts. It's hosted by GitHub, which may keep its own technical logs, such as visitors' IP addresses.</p>
+  <p><strong>Counts, not people.</strong> When a page opens, or someone taps a Play button, the site adds one to that day's tally for that page or game. For example: “Mancala, Play, December 29: 14”. All it sends is two words, such as “play mancala”.</p>
+  <p>It uses no cookies and keeps nothing on your device. It has no identifier of any kind, so we can't tell one person visiting twice from two people. If your browser sends Global Privacy Control or Do Not Track, nothing is sent at all.</p>
+  <p>This site has no accounts, ads or third-party scripts. The pages are hosted by GitHub and the tally is kept by a small service of ours on Cloudflare. Both handle visitors' IP addresses to deliver a request, as every web host does, and may keep their own technical logs. We don't store them.</p>
   <h2>What we will never collect through this site</h2>
   <ul>
     <li>Names, emails, ages, schools, locations or photos.</li>
@@ -63,7 +65,7 @@
   <p>If you write to us, we see your email address and whatever you send, and we use it to reply. If you're under 13, please ask a parent or guardian to write instead.</p>
   <h2>Questions</h2>
   <p>Write to <a href="mailto:hello@ontheaverages.com">hello@ontheaverages.com</a>.</p>
-  <p class="fine">Last updated December 27, 2026.</p>
+  <p class="fine">Last updated December 28, 2026.</p>
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap">

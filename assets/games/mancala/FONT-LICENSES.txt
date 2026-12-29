@@ -1,0 +1,5 @@
+opensans.woff2
+  Open Sans (variable, Latin subset), Copyright 2020 The Open Sans Project Authors
+  (https://github.com/googlefonts/opensans). Licensed under the SIL Open Font License,
+  Version 1.1: https://openfontlicense.org. Served from this site; nothing is loaded from Google.
+  The game itself draws its words in Godot's built-in fallback font, which is Open Sans.
