@@ -74,6 +74,8 @@ p { max-width: 68ch; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
 .card h3 a:focus-visible { outline: none; }
 .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.news strong { font-weight: 700; }
+.card .news { padding-left: 11px; border-left: 3px solid var(--rule); }
 .card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
 .card-actions { position: relative; z-index: 1; display: flex; gap: 10px; flex-wrap: wrap; }
 .genre { font-size: 13px; color: var(--ink-3); }
@@ -140,6 +142,13 @@ p { max-width: 68ch; }
 .panel { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px; margin-top: 22px; }
 .panel h2 { font-size: 21px; margin: 0 0 6px; }
 .panel ul { margin: 6px 0 0; padding-left: 20px; }
+
+.shots { padding-bottom: 64px; }
+.shots h2 { font-size: 28px; margin: 0 0 18px; }
+.shot-row { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.shot-row figure { margin: 0; flex: 1 1 260px; }
+.shot-row img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--rule); }
+.shot-row figcaption { font-size: 14px; color: var(--ink-3); margin-top: 8px; }
 
 /* Feedback */
 .reactions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 6px; }

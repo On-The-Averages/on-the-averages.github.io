@@ -1,7 +1,7 @@
-import { loadCatalog, isListed, isPlayable, STATUSES } from '../catalog.js';
+import { loadCatalog, isListed, isPlayable, shortDate, STATUSES } from '../catalog.js';
 import { createFeedbackClient, REACTIONS } from '../feedback.js';
 import { FEEDBACK_ENABLED } from '../site-config.js';
-import { el, preview, link, statusBadge, artwork, setupChrome } from '../ui.js';
+import { el, preview, link, statusBadge, newsLine, artwork, setupChrome } from '../ui.js';
 
 setupChrome();
 
@@ -62,7 +62,7 @@ if (error) {
     ['Genre', game.genre],
     ['Platforms', game.platforms.join(', ') || 'To be announced'],
     ['Build', game.buildVersion ?? (playable && game.playExternal ? 'Updates continuously on its own site' : null)],
-    ['Last updated', game.updated],
+    [playable ? 'Last updated' : 'Status as of', game.updated && `${shortDate(game.updated)}, ${game.updated.slice(0, 4)}`],
   ].filter(([, v]) => v);
   main.replaceChildren(el('div', { class: 'wrap' },
     el('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, el('a', { href: link('games.html'), text: '← All games' })),
@@ -78,6 +78,7 @@ if (error) {
         el('h1', { text: game.title }),
         game.tagline ? el('p', { class: 'tagline', text: game.tagline }) : null,
         el('p', { text: game.description || 'Details to be announced.' }),
+        newsLine({ ...game, updated: null }),
         el('dl', { class: 'facts' }, facts.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', {}, v)])),
         playable
           ? el('div', { class: 'play' },
@@ -91,6 +92,11 @@ if (error) {
         FEEDBACK_ENABLED ? feedbackPanel(game, playable) : null,
       ),
     ),
+    game.shots.length ? el('section', { class: 'shots', 'aria-labelledby': 'shots-title' },
+      el('h2', { id: 'shots-title', text: 'So far' }),
+      el('div', { class: 'shot-row' }, game.shots.map((s) => el('figure', {},
+        el('img', { src: s.src, alt: s.alt, loading: 'lazy' }),
+        s.caption ? el('figcaption', { text: s.caption }) : null)))) : null,
   ));
 }
 

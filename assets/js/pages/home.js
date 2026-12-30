@@ -1,7 +1,7 @@
 // Front page. The studio copy is plain HTML; games come from the catalog, so a
 // game appears here only once it is published (or in preview).
-import { loadCatalog, visibleGames, isPlayable, STATUSES } from '../catalog.js';
-import { el, preview, link, gameHref, setupChrome } from '../ui.js';
+import { loadCatalog, visibleGames, isPlayable } from '../catalog.js';
+import { el, preview, link, gameHref, newsLine, statusBadge, setupChrome } from '../ui.js';
 import { setupDeck } from '../deck.js';
 
 setupChrome();
@@ -28,6 +28,7 @@ if (feature) {
       el('h2', { id: 'feature-title' }, el('a', { href: gameHref(feature), text: feature.title })),
       feature.tagline ? el('p', { class: 'big', text: feature.tagline }) : null,
       el('p', { text: feature.description }),
+      newsLine(feature),
       el('div', { class: 'pair' }, play(feature, feature.playLabel), el('a', { class: 'more', href: gameHref(feature), text: 'See the game' })),
     ))));
 }
@@ -40,9 +41,10 @@ function shelf(id, title, list) {
       el('a', { href: gameHref(g), tabindex: '-1', 'aria-hidden': 'true' }, el('img', { src: g.artwork.src, alt: '', loading: 'lazy' })),
       el('h3', {}, el('a', { href: gameHref(g), text: g.title })),
       el('p', { text: g.description }),
+      newsLine(g),
       isPlayable(g, { preview })
         ? el('div', { class: 'pair' }, play(g, g.playLabel), el('a', { class: 'more', href: gameHref(g), text: 'See the game', 'aria-label': `See ${g.title}` }))
-        : el('p', { class: 'fine', text: STATUSES[g.status] })))),
+        : el('div', { class: 'pair' }, statusBadge(g.status), el('a', { class: 'more', href: gameHref(g), text: 'See the game', 'aria-label': `See ${g.title}` }))))),
   )));
 }
 shelf('play-title', 'Also ready to play', playable.slice(1));
