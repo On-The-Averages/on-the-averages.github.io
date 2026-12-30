@@ -1,7 +1,7 @@
 // Small DOM helpers shared by pages. No framework; text is always set via
 // textContent so catalog data can never inject markup.
 
-import { STATUSES, isPreviewAllowed } from './catalog.js';
+import { STATUSES, isPlayable, isPreviewAllowed, shortDate } from './catalog.js';
 import { REVIEW_BUILD } from './site-config.js';
 import { setupInstall } from './install.js';
 import { startCounting } from './count.js';
@@ -38,6 +38,14 @@ export function gameHref(game) {
 
 export function statusBadge(status) {
   return el('span', { class: `badge badge--${status}`, text: STATUSES[status] ?? STATUSES['in-development'] });
+}
+
+/** One dated line: what's new in a game people can play, or where an unreleased one stands. */
+export function newsLine(game) {
+  if (!game.news) return null;
+  const what = isPlayable(game, { preview }) ? 'New' : 'Where it stands';
+  return el('p', { class: 'news' },
+    el('strong', { text: game.updated ? `${what}, ${shortDate(game.updated)}: ` : `${what}: ` }), game.news);
 }
 
 function initials(title) {

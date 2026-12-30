@@ -105,6 +105,9 @@ export function normalizeGame(raw, index = 0) {
       accent: COLOR_PATTERN.test(raw.accent ?? '') ? raw.accent : '#6b6a5e',
       landing: LANDING_PATTERN.test(raw.landing ?? '') ? raw.landing : null,
       note: text(raw.note, 120),
+      news: text(raw.news, 200),
+      shots: (Array.isArray(raw.shots) ? raw.shots : []).filter((s) => s && isSafeUrl(s.src) && text(s.alt))
+        .map((s) => ({ src: s.src.trim(), alt: text(s.alt, 240), caption: text(s.caption, 120) })),
       platforms: Array.isArray(raw.platforms) ? raw.platforms.map((p) => text(p, 30)).filter(Boolean) : [],
       devNotes: Array.isArray(raw.devNotes) ? raw.devNotes.map((n) => text(n, 300)).filter(Boolean) : [],
       placeholder: raw.placeholder !== false,
@@ -154,6 +157,11 @@ export function isPlayable(game, opts = {}) {
 
 export function visibleGames(games, opts = {}) {
   return games.filter((g) => isListed(g, opts));
+}
+
+/** "December 29", for a YYYY-MM-DD date. Read as a plain calendar day, so it's the same in every time zone. */
+export function shortDate(ymd) {
+  return new Date(`${ymd}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 /** Preview mode is only honored on a local development host. */

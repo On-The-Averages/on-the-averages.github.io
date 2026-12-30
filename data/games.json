@@ -12,7 +12,7 @@
       "playApproved": true,
       "playUrl": "https://ontheaverages.com/marshmallow-playtest/",
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
       "artwork": {
         "src": "assets/art/marshmallow-escape.jpg",
         "alt": "Marshmallow Escape key art: a smiling marshmallow runs from a happy dog through a campground at night, beneath the game's title.",
@@ -32,7 +32,8 @@
       "placeholder": false,
       "playLabel": "Play the public beta",
       "landing": "marshmallow-escape.html",
-      "note": "Free public beta. Runs in your browser."
+      "note": "Free public beta. Runs in your browser.",
+      "news": "Hold still in the tall grass and Truman loses you. If he does catch you, he gets the zoomies."
     },
     {
       "id": "little-library",
@@ -45,7 +46,7 @@
       "playApproved": true,
       "playUrl": "https://ontheaverages.com/little-library-playtest/",
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
       "artwork": {
         "src": "assets/art/little-library.jpg",
         "alt": "The Little Library: a small librarian in glasses stands beside his desk and tall bookshelves, with a cat asleep on the rug.",
@@ -61,7 +62,40 @@
       "placeholder": false,
       "playLabel": "Play the early build",
       "landing": "little-library.html",
-      "note": "Free early build. Best on a phone, held upright."
+      "note": "Free early build. Best on a phone, held upright.",
+      "news": "He puts up the holiday decorations himself now, one piece at a time. He also turns the lights back on after you. It's starting to get to him."
+    },
+    {
+      "id": "downhill-forever",
+      "title": "Downhill Forever",
+      "tagline": "One mountain. Six decades of ski clothes.",
+      "description": "Ski or snowboard down one enormous mountain, from the 1930s to now. Speed plus strength breaks fences, then trees, then things that really shouldn't break. Fall down, buy better skis, go again.",
+      "genre": "Downhill skiing",
+      "status": "experimental",
+      "visibility": "published",
+      "playApproved": true,
+      "playUrl": "https://ontheaverages.com/play/downhill-forever/",
+      "playLabel": "Play Downhill Forever",
+      "buildVersion": null,
+      "updated": "2026-12-29",
+      "artwork": {
+        "src": "assets/art/downhill-forever.jpg",
+        "alt": "Downhill Forever: one skier passes a stand of pines, cut into six slanted strips, each drawn in the style of a different decade.",
+        "dot": "assets/home/dot-downhill-forever.jpg",
+        "preview": "assets/games/downhill-forever/run-1980s.jpg"
+      },
+      "accent": "#1b2a4a",
+      "platforms": [
+        "Mobile browser",
+        "Desktop browser"
+      ],
+      "devNotes": [
+        "Still being built. Your progress is saved in your own browser."
+      ],
+      "placeholder": false,
+      "landing": "downhill-forever.html",
+      "note": "Free early build. Runs in your browser.",
+      "news": "There's a proper finish at the lake now, with your time. All you have to do is get there."
     },
     {
       "id": "fourth-side",
@@ -123,48 +157,65 @@
       "note": "Free. Runs in your browser."
     },
     {
-      "id": "downhill-forever",
-      "title": "Downhill Forever",
-      "tagline": "One mountain. Six decades of ski clothes.",
-      "description": "Ski or snowboard down one enormous mountain, from the 1930s to now. Speed plus strength breaks fences, then trees, then things that really shouldn't break. Fall down, buy better skis, go again.",
-      "genre": "Downhill skiing",
-      "status": "experimental",
+      "id": "the-fort",
+      "title": "The Fort",
+      "tagline": "One good tree. Two kids who both saw it first.",
+      "description": "There's one good tree on the street, and it stands right on the line between your yard and Juno's. So you build a fort in it together, which is to say against each other. It's dots and boxes with beams. Whoever puts in a room's last beam gets the room.",
+      "genre": "Dots and boxes, up a tree",
+      "status": "in-development",
       "visibility": "published",
-      "playApproved": true,
-      "playUrl": "https://ontheaverages.com/play/downhill-forever/",
-      "playLabel": "Play Downhill Forever",
+      "playApproved": false,
+      "playUrl": null,
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
+      "news": "You can build all summer, one piece a week, and the fort keeps everything. We're still tuning Juno. No date yet.",
       "artwork": {
-        "src": "assets/art/downhill-forever.jpg",
-        "alt": "Downhill Forever: one skier passes a stand of pines, cut into six slanted strips, each drawn in the style of a different decade.",
-        "dot": "assets/home/dot-downhill-forever.jpg",
-        "preview": "assets/games/downhill-forever/run-1980s.jpg"
+        "src": "assets/art/the-fort.jpg",
+        "alt": "The Fort: a tree fort of blue and red rooms climbs the trunk of a big tree, with a tire swing on one limb and houses behind.",
+        "dot": "assets/home/dot-the-fort.jpg"
       },
-      "accent": "#1b2a4a",
+      "accent": "#4f7f3a",
       "platforms": [
         "Mobile browser",
         "Desktop browser"
       ],
       "devNotes": [
-        "Still being built. Your progress is saved in your own browser."
+        "The fort grows by a piece a week: the Lookout, the Deck, the Crow's Nest. After that you pick which limb to build on.",
+        "Nothing gets knocked down. Every room you won or lost is still up there, in its owner's color.",
+        "Juno from next door plays the other side, and has something to say about most of it.",
+        "It grew out of Fourth Side 3D and plays by the same rules. The pictures are from the working prototype."
       ],
-      "placeholder": false,
-      "landing": "downhill-forever.html",
-      "note": "Free early build. Runs in your browser."
+      "shots": [
+        {
+          "src": "assets/shots/the-fort/deck.jpg",
+          "alt": "The Fort, week 2: Juno has claimed two red rooms on the Deck and says, Red lantern. Looks good, right?",
+          "caption": "Week 2, the Deck. Going badly."
+        },
+        {
+          "src": "assets/shots/the-fort/week.jpg",
+          "alt": "The Fort, week 3: The Crow's Nest is yours, 24 to 0. Juno says, You got the top. I can see my house from your room, though.",
+          "caption": "Week 3, the Crow's Nest. Going better."
+        },
+        {
+          "src": "assets/shots/the-fort/bridge.jpg",
+          "alt": "The Fort at night, week 4: the player has nine blue rooms on the Bridge and Juno says, You took my wall with it!",
+          "caption": "Week 4, the Bridge, past bedtime."
+        }
+      ],
+      "placeholder": false
     },
     {
       "id": "odyssey",
       "title": "Odyssey",
       "tagline": "A stubborn little spacecraft and a great deal of gravity.",
-      "description": "Land a stubborn little spacecraft called Byrd. You get a throttle, some thrusters, not quite enough fuel and a great deal of gravity.",
+      "description": "Land a stubborn little spacecraft called Byrd. You get a throttle, some thrusters, not quite enough fuel and a great deal of gravity. Every landing gets a grade. So does every other way of arriving.",
       "genre": "Lunar lander",
-      "status": "coming-soon",
+      "status": "in-development",
       "visibility": "published",
       "playApproved": false,
       "playUrl": null,
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
       "artwork": {
         "src": "assets/art/odyssey.jpg",
         "alt": "Odyssey: a small lander descends toward a lit pad between dark lunar mountains.",
@@ -174,8 +225,25 @@
       "platforms": [
         "Browser"
       ],
-      "devNotes": [],
-      "placeholder": false
+      "devNotes": [
+        "Four places to land on the Moon so far: open ground, a polar ridge, a mine on a crater rim and a chasm with cranes in the way.",
+        "Bump into something and you may get to keep flying. The ship keeps track.",
+        "The pictures are from the rebuild, and they'll change."
+      ],
+      "placeholder": false,
+      "news": "Being rebuilt in a new engine. Four landing sites are flying. No date yet.",
+      "shots": [
+        {
+          "src": "assets/shots/odyssey/rim.jpg",
+          "alt": "Odyssey: the lander comes down past a long mining trestle toward a lit pad.",
+          "caption": "Rim Excavation. Mind the trestle."
+        },
+        {
+          "src": "assets/shots/odyssey/chasm.jpg",
+          "alt": "Odyssey: the lander scrapes a crane between two cliff walls, high above a lit pad. A warning reads Gantry strike, recover.",
+          "caption": "Basalt Chasm. We did say mind the cranes."
+        }
+      ]
     },
     {
       "id": "fourth-side-3d",
@@ -188,7 +256,7 @@
       "playApproved": false,
       "playUrl": null,
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
       "artwork": {
         "src": "assets/art/fourth-side-3d.jpg",
         "alt": "Fourth Side 3D: a half-finished block of dots and marker lines, with blue circles and red crosses on the squares each side has claimed.",
@@ -201,22 +269,25 @@
       ],
       "devNotes": [
         "The picture is from the working prototype.",
-        "Two ways to score. In Takeover, closing a cube takes its squares' points too. In Freehold, points you've earned stay yours."
+        "Two ways to score. In Takeover, closing a cube takes its squares' points too. In Freehold, points you've earned stay yours.",
+        "Not every board is a box. Some are steps, some are bridges, and one is called the Jumble.",
+        "These rules also turned out to be a good way to build a tree fort. See The Fort."
       ],
-      "placeholder": false
+      "placeholder": false,
+      "news": "Playing well on our own bench. Five boards, some odd shapes and an endless run. No date yet."
     },
     {
       "id": "brawler",
       "title": "The Brawler",
       "tagline": "Walk down the street. Have a disagreement.",
-      "description": "Half side-scrolling brawler, half one-on-one fighting game. It's a work in progress with new fighters on the way, so what you see here is a teaser, not the game. The real name comes later too.",
-      "genre": "Brawler and fighting game hybrid",
+      "description": "A side-scrolling brawler about small problems taken completely seriously. Go alone or bring a friend. It's still being built, so what you see here is a teaser, not the game. The real name comes later too.",
+      "genre": "Side-scrolling brawler",
       "status": "in-development",
       "visibility": "published",
       "playApproved": false,
       "playUrl": null,
       "buildVersion": null,
-      "updated": null,
+      "updated": "2026-12-29",
       "artwork": {
         "src": "assets/art/brawler.jpg",
         "alt": "Teaser art: two silhouetted fighters trade blows in front of a sunset skyline, under two health bars.",
@@ -227,9 +298,11 @@
         "Browser"
       ],
       "devNotes": [
-        "Teaser art. The finished game will look different."
+        "Teaser art. The finished game will look different.",
+        "It started out half fighting game. Now it's all street."
       ],
-      "placeholder": false
+      "placeholder": false,
+      "news": "Now a side-scroller through and through, for one player or two. No date yet."
     }
   ]
 }

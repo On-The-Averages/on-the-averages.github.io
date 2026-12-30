@@ -1,5 +1,5 @@
 import { loadCatalog, visibleGames, isPlayable, STATUSES } from '../catalog.js';
-import { el, preview, gameHref, statusBadge, artwork, setupChrome } from '../ui.js';
+import { el, preview, gameHref, statusBadge, newsLine, artwork, setupChrome } from '../ui.js';
 
 setupChrome();
 
@@ -19,13 +19,14 @@ function card(game) {
       el('div', { class: 'card-body' },
         el('h3', {}, el('a', { href: detail, text: game.title })),
         el('p', { text: game.tagline || game.description.slice(0, 140) || 'Details to be announced.' }),
+        newsLine(game),
         el('div', { class: 'card-meta' }, statusBadge(game.status), el('span', { class: 'genre', text: game.genre })),
         el('div', { class: 'card-actions' },
           playable
             ? el('a', { class: 'btn', href: game.playUrl, 'data-play': game.id,
                 'aria-label': `Play ${game.title}${game.playExternal ? ' (opens the game’s own site)' : ''}` },
                 game.playExternal ? '▶ Play ↗' : '▶ Play')
-            : el('span', { class: 'not-playable', text: 'Not available to play yet' }),
+            : el('a', { class: 'more', href: detail, text: 'See what we have so far', 'aria-label': `See ${game.title} so far` }),
         ),
       ),
     ),
@@ -34,10 +35,18 @@ function card(game) {
 
 function render() {
   const shown = games.filter((g) => current === 'all' || g.status === current);
-  grid.replaceChildren(...shown.map(card));
+  // What people can play comes first, then what's still being built.
+  const ready = shown.filter((g) => isPlayable(g, { preview }));
+  const group = (id, title, list) => (list.length
+    ? el('section', { 'aria-labelledby': id }, el('h2', { id, class: 'section-title', text: title }), el('ul', { class: 'grid' }, list.map(card)))
+    : null);
+  grid.replaceChildren(...[
+    group('ready-title', 'Ready to play', ready),
+    group('bench-title', 'On the workbench', shown.filter((g) => !ready.includes(g))),
+  ].filter(Boolean));
   count.textContent = `${shown.length} ${shown.length === 1 ? 'game' : 'games'} shown`;
   if (!shown.length && games.length) {
-    grid.replaceChildren(el('li', { class: 'state' }, el('h3', { text: 'Nothing here yet' }), el('p', { text: `No ${STATUSES[current] ?? ''} games right now.` })));
+    grid.replaceChildren(el('div', { class: 'state' }, el('h3', { text: 'Nothing here yet' }), el('p', { text: `No ${STATUSES[current] ?? ''} games right now.` })));
   }
 }
 
