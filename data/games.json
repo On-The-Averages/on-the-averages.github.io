@@ -41,7 +41,7 @@
       "tagline": "He'll tidy up after you. He won't take orders.",
       "description": "A tiny librarian tidies a tiny library. You can nudge, tilt and shake it. He'll clean up after you. He will not take orders.",
       "genre": "Cozy diorama",
-      "status": "experimental",
+      "status": "playable",
       "visibility": "published",
       "playApproved": true,
       "playUrl": "https://ontheaverages.com/little-library-playtest/",
@@ -60,9 +60,9 @@
       ],
       "devNotes": [],
       "placeholder": false,
-      "playLabel": "Play the early build",
+      "playLabel": "Play The Little Library",
       "landing": "little-library.html",
-      "note": "Free early build. Best on a phone, held upright.",
+      "note": "Free. Best on a phone, held upright.",
       "news": "He puts up the holiday decorations himself now, one piece at a time. He also turns the lights back on after you. It's starting to get to him."
     },
     {
@@ -71,7 +71,7 @@
       "tagline": "One mountain. Six decades of ski clothes.",
       "description": "Ski or snowboard down one enormous mountain, from the 1930s to now. Speed plus strength breaks fences, then trees, then things that really shouldn't break. Fall down, buy better skis, go again.",
       "genre": "Downhill skiing",
-      "status": "experimental",
+      "status": "playable",
       "visibility": "published",
       "playApproved": true,
       "playUrl": "https://ontheaverages.com/play/downhill-forever/",
@@ -90,11 +90,11 @@
         "Desktop browser"
       ],
       "devNotes": [
-        "Still being built. Your progress is saved in your own browser."
+        "Your progress is saved in your own browser."
       ],
       "placeholder": false,
       "landing": "downhill-forever.html",
-      "note": "Free early build. Runs in your browser.",
+      "note": "Free. Runs in your browser.",
       "news": "There's a proper finish at the lake now, with your time. All you have to do is get there."
     },
     {
