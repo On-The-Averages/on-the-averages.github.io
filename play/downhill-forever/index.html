@@ -12,7 +12,7 @@
 <script>
 /* Count the engine and game data as they arrive, for the loading bar. */
 (function () {
-	var real = window.fetch.bind(window), sizes = {"index.wasm": 35376909, "index.pck": 36872928}, got = 0, all = 0;
+	var real = window.fetch.bind(window), sizes = {"index.wasm": 35376909, "index.pck": 59644352}, got = 0, all = 0;
 	for (var s in sizes) all += sizes[s];
 	window.fetch = function (input, init) {
 		var url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -163,7 +163,7 @@ html,body{background:#3f9fe0}
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36872928,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59644352,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
