@@ -77,7 +77,7 @@
       "playUrl": "https://ontheaverages.com/play/downhill-forever/",
       "playLabel": "Play Downhill Forever",
       "buildVersion": null,
-      "updated": "2026-12-29",
+      "updated": "2026-12-31",
       "artwork": {
         "src": "assets/art/downhill-forever.jpg",
         "alt": "Downhill Forever: one skier passes a stand of pines, cut into six slanted strips, each drawn in the style of a different decade.",
@@ -95,7 +95,7 @@
       "placeholder": false,
       "landing": "downhill-forever.html",
       "note": "Free. Runs in your browser.",
-      "news": "There's a proper finish at the lake now, with your time. All you have to do is get there."
+      "news": "Two new routes: the Backcountry, and a Terrain Park with a half-pipe. You have to earn both. You can dress your rider now, too."
     },
     {
       "id": "fourth-side",
