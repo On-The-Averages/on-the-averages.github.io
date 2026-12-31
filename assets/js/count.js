@@ -40,12 +40,15 @@ export function countPage(id, win = globalThis.window) {
   });
 }
 
+// Pages whose address isn't the game's id. The Brawler was named Bottom Tier after its id was published, and ids never change.
+const RENAMED = { 'bottom-tier': 'brawler' };
+
 /** Which tally this page belongs to: "home", "games", or a game's id for its own page. */
 export function pageId(location) {
   const name = (location?.pathname ?? '').split('/').pop().replace(/\.html$/, '');
   if (name === '' || name === 'index') return 'home';
   if (name === 'game') return new URLSearchParams(location.search).get('id') ?? '';
-  return name;
+  return RENAMED[name] ?? name;
 }
 
 /** The posted link someone arrived by ("facebook"), or "" if there is none or we don't know the name. */
