@@ -278,31 +278,33 @@
     },
     {
       "id": "brawler",
-      "title": "The Brawler",
-      "tagline": "Walk down the street. Have a disagreement.",
-      "description": "A side-scrolling brawler about small problems taken completely seriously. Go alone or bring a friend. It's still being built, so what you see here is a teaser, not the game. The real name comes later too.",
-      "genre": "Side-scrolling brawler",
+      "title": "Bottom Tier",
+      "tagline": "The last free ride in town, or forty parking spaces.",
+      "description": "A side-scrolling comedy brawler for one or two players. The old carousel is the last free ride in town, and somebody would rather have forty parking spaces. So you walk down Main Street and have a disagreement with everyone on it. Some of them are ninjas. They feel terrible about it.",
+      "genre": "Side-scrolling comedy brawler",
       "status": "in-development",
       "visibility": "published",
       "playApproved": false,
       "playUrl": null,
       "buildVersion": null,
-      "updated": "2026-12-29",
+      "updated": "2026-12-31",
       "artwork": {
-        "src": "assets/art/brawler.jpg",
-        "alt": "Teaser art: two silhouetted fighters trade blows in front of a sunset skyline, under two health bars.",
-        "dot": "assets/home/dot-brawler.jpg"
+        "src": "assets/art/bottom-tier.jpg",
+        "alt": "Bottom Tier: two fighters stand back to back against ninjas in front of a glowing carousel at night.",
+        "dot": "assets/home/dot-bottom-tier.jpg",
+        "preview": "assets/games/bottom-tier/street.jpg"
       },
-      "accent": "#d8375f",
+      "accent": "#33206c",
       "platforms": [
         "Browser"
       ],
       "devNotes": [
-        "Teaser art. The finished game will look different.",
-        "It started out half fighting game. Now it's all street."
+        "For one or two players, by thumb, keyboard or controller.",
+        "The pictures are from the working game."
       ],
       "placeholder": false,
-      "news": "Now a side-scroller through and through, for one player or two. No date yet."
+      "news": "It has a name, a town and a horse now. This is the game we'd been calling The Brawler. Voices are next. No date yet.",
+      "landing": "bottom-tier.html"
     }
   ]
 }
