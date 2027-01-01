@@ -66,6 +66,8 @@ figcaption { font-weight: 800; font-size: 19px; line-height: 1.3; padding: 14px 
 .ruler svg { width: 100%; min-width: 1000px; }
 .truman { background: #14100f; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
 .truman img { width: 100%; border-radius: 14px; }
+.run { background: #14100f; padding-top: 0; display: grid; justify-items: center; text-align: center; gap: 18px; }
+.run iframe { display: block; width: min(100%, 860px); aspect-ratio: 3.2; border: 0; border-radius: 14px; margin-top: 12px; }
 .plan { background: var(--tent); color: #fff; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 100px); align-items: center; }
 .plan p { font-weight: 700; }
 .paper { background: #f6e4c3; color: #3a2114; padding: 32px 34px 36px; transform: rotate(-2deg); clip-path: polygon(0 1%, 12% 0, 31% 1.4%, 55% .2%, 78% 1.6%, 100% 0, 99% 38%, 100% 72%, 98.6% 100%, 70% 98.8%, 44% 100%, 20% 98.6%, 1% 100%, .8% 60%, 0 30%); }
