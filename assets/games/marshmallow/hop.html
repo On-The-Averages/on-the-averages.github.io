@@ -181,15 +181,20 @@
       cv.style.cssText = 'display:block;width:100%;height:100%';
       var r = where(), dd = Math.min(devicePixelRatio || 1, 2), key = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       was = ''; document.documentElement.appendChild(box);
-      if (cv.transferControlToOffscreen && window.Worker) {
-        job = new Worker(URL.createObjectURL(new Blob([game.toString() + '(' + worker.toString() + ')()'], { type: 'text/javascript' })));
-        job.onmessage = function (e) { heard(e.data); }; job.onerror = function () { stop(); dead = true; };
-        var off = cv.transferControlToOffscreen(), f = window.OTA_FONT && Uint8Array.from(atob(window.OTA_FONT), function (x) { return x.charCodeAt(0); }).buffer;
-        job.postMessage({ canvas: off, w: r[2], h: r[3], d: dd, font: f, best: 0, key: key, still: calm }, [off]);
-      } else {
-        g = game(heard); g.begin(cv.getContext('2d'), window.OTA_FONT ? "'Lilita One', sans-serif" : '', 0, key, calm); g.size(r[2], r[3], dd);
+      var f = window.OTA_FONT && Uint8Array.from(atob(window.OTA_FONT), function (x) { return x.charCodeAt(0); }).buffer;
+      var onPage = function () {                                  // no worker, or the browser refused it: a fresh canvas, played here
+        if (job) job.terminate(); job = null; if (!box) return;
+        var c2 = document.createElement('canvas'); c2.style.cssText = cv.style.cssText; cv.replaceWith(c2); cv = c2; mode = 'idle';
+        g = game(heard); g.begin(cv.getContext('2d'), "'Lilita One', sans-serif", 0, key, calm); r = where(); g.size(r[2], r[3], dd);
+        if (f && window.FontFace) new FontFace('Lilita One', f).load().then(function (x) { document.fonts.add(x); }, function () {});
         (function frame() { if (!g) return; if (shown) g.frame(true); requestAnimationFrame(frame); })();
-      }
+      };
+      if (cv.transferControlToOffscreen && window.Worker) try {
+        job = new Worker(URL.createObjectURL(new Blob([game.toString() + '(' + worker.toString() + ')()'], { type: 'text/javascript' })));
+        job.onmessage = function (e) { heard(e.data); }; job.onerror = onPage;
+        var off = cv.transferControlToOffscreen();
+        job.postMessage({ canvas: off, w: r[2], h: r[3], d: dd, font: f, best: 0, key: key, still: calm }, [off]);
+      } catch (e) { onPage(); } else onPage();
       box.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); down = true; box.focus({ preventScroll: true }); tell({ hop: true, key: e.pointerType === 'touch' ? 'Tap' : 'Click' }); });
       // A click with no press before it comes from a screen reader or switch.
       box.addEventListener('click', function () { if (!down && performance.now() - upAt > 500) window.otaWait.hop(); });
