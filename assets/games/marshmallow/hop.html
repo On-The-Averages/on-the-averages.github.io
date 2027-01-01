@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Marshmallow Hop</title>
 <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#ota-waiting:focus-visible{outline:4px solid #fff;outline-offset:-4px}#ota-waiting{box-shadow:none!important;border-radius:0!important}#said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}</style>
@@ -142,15 +143,15 @@
     };
   }
   function worker() {
-    var g = game(function (m) { postMessage(m); }), on = false, going = false, up = false;
+    var g = game(function (m) { postMessage(m); }), on = false, going = false, up = false, early = [];
     var next = self.requestAnimationFrame ? self.requestAnimationFrame.bind(self) : function (f) { setTimeout(f, 16); };
     function frame() { if (!on) { going = false; return; } g.frame(false); next(frame); }
     function wake() { if (up && on && !going) { going = true; next(frame); } }
     onmessage = function (e) {
       var m = e.data;
-      if (m.canvas) { var go = function (f) { g.begin(m.canvas.getContext('2d'), f, m.best, m.key, m.still); g.size(m.w, m.h, m.d); up = true; wake(); };
+      if (m.canvas) { var go = function (f) { g.begin(m.canvas.getContext('2d'), f, m.best, m.key, m.still); g.size(m.w, m.h, m.d); up = true; early.forEach(function (x) { onmessage({ data: x }); }); wake(); };
         if (m.font && self.FontFace) { var f = new FontFace('Lilita One', m.font); f.load().then(function () { self.fonts.add(f); go("'Lilita One', sans-serif"); }, function () { go(); }); } else go(); return; }
-      if (!up) { if (m.on !== undefined) on = m.on; return; }
+      if (!up) { if (m.on !== undefined) on = m.on; else if (!m.beat) early.push(m); return; }   // a tap while the lettering loads still counts
       if (m.w) g.size(m.w, m.h, m.d);
       if (m.on !== undefined) { on = m.on; wake(); }
       g.tell(m); if (m.look) postMessage({ look: g.look() });
